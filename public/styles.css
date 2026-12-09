@@ -20,22 +20,31 @@ h2, p { margin:0 }
 .progress i.on { background:var(--main) }
 .steptxt { font-size:14px; color:var(--nota); margin-bottom:16px }
 
-/* score */
-.pills { display:grid; grid-template-columns:repeat(11, minmax(0, 1fr)); gap:clamp(3px, 1.2vw, 6px); margin-top:18px }
-.pill { position:relative; display:block }
-.pill input { position:absolute; inset:0; opacity:0; cursor:pointer; margin:0 }
-.pill span { display:flex; align-items:center; justify-content:center; aspect-ratio:1; min-height:38px; border:2px solid var(--main); border-radius:10px; background:var(--pill); font-size:17px; font-variant-numeric:tabular-nums; font-weight:600; transition:background .15s, color .15s, transform .15s }
+/* score
+   Each number is tappable across its whole column: the visible gap between boxes is padding inside the label, not dead space,
+   and the label also reaches above and below the box. WCAG 2.2 (2.5.8) asks for targets of at least 24x24 CSS px. */
+.pills { display:grid; grid-template-columns:repeat(11, minmax(0, 1fr)); margin:12px 0 0 }
+.pill { position:relative; display:block; padding:6px 3px }
+.pill input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0 }
+.pill span { display:flex; align-items:center; justify-content:center; aspect-ratio:1; border:2px solid var(--main); border-radius:10px; background:var(--pill); font-size:17px; font-variant-numeric:tabular-nums; font-weight:600; pointer-events:none; transition:background .15s, color .15s, transform .15s }
 .pill:hover span { background:var(--naranja200) }
 .pill input:checked + span { background:var(--main); color:var(--white); transform:scale(1.05) }
 .pill input:focus-visible + span { outline:3px solid var(--accent); outline-offset:2px }
-.scale { display:flex; justify-content:space-between; margin-top:8px; font-size:14px; color:var(--nota) }
-/* Phones: 0 to 10 always in one row. The boxes get narrower and stay at least 38px tall so they are easy to tap. */
+.scale { display:flex; justify-content:space-between; margin-top:4px; font-size:14px; color:var(--nota) }
+/* Phones: 0 to 10 in one row. Boxes get narrower; the tap area is the full column and 48px tall. */
 @media (max-width:480px) {
   #app { padding:16px 12px 20px }
   .line { font-size:21px }
-  .pill span { aspect-ratio:auto; height:clamp(38px, 11vw, 46px); border-width:1.5px; border-radius:7px; font-size:clamp(13px, 4.2vw, 16px) }
+  .pill { padding:5px clamp(1.5px, .6vw, 3px) }
+  .pill span { aspect-ratio:auto; height:38px; border-width:1.5px; border-radius:7px; font-size:clamp(14px, 4.2vw, 16px) }
   .pill input:checked + span { transform:scale(1.08) }
   .scale { font-size:13px }
+}
+/* Below 300px eleven columns cannot reach 24px each, even with no gap: 0-5 and 6-10 go in two rows with big buttons. */
+@media (max-width:299px) {
+  .pills { grid-template-columns:repeat(6, minmax(0, 1fr)) }
+  .pill { padding:4px 3px }
+  .pill span { height:40px; font-size:16px }
 }
 
 /* buttons */

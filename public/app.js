@@ -117,7 +117,7 @@
       picked = true;
       state.score = Number(r.value);
       if (state.score !== state.scoreSent) { state.scoreSent = state.score; post('event', { step: 'score' }).catch(() => {}); } // a changed score is logged again; the sheet keeps the latest
-      setTimeout(renderComment, 250);
+      setTimeout(renderComment, 350);
     }));
   }
 
