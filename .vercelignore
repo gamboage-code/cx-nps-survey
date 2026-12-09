@@ -1,0 +1,6 @@
+data/events.jsonl
+scripts
+dev-server.js
+.env
+.env.*
+README.md

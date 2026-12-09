@@ -1,0 +1,1747 @@
+{
+ "fudo": {
+  "lang": "es",
+  "motivos": [
+   {
+    "id": "atencion",
+    "label": "la atención al cliente de Fudo",
+    "promoter": [
+     {
+      "id": "la-atencion-del-asesor-de-soporte",
+      "label": "La atención del **asesor de soporte**"
+     },
+     {
+      "id": "el-centro-de-ayuda",
+      "label": "El **centro de ayuda**"
+     },
+     {
+      "id": "el-tiempo-de-espera-hasta-la-asistencia",
+      "label": "El **tiempo de espera** hasta la asistencia"
+     },
+     {
+      "id": "el-asistente-virtual",
+      "label": "El **asistente virtual**"
+     },
+     {
+      "id": "la-atencion-de-mi-ejecutivo-comercial",
+      "label": "La atención de mi **ejecutivo comercial**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "el-asistente-virtual",
+      "label": "El **asistente virtual**"
+     },
+     {
+      "id": "la-atencion-de-mi-ejecutivo-comercial",
+      "label": "La atención de mi **ejecutivo comercial**"
+     },
+     {
+      "id": "el-centro-de-ayuda",
+      "label": "El **centro de ayuda**"
+     },
+     {
+      "id": "el-tiempo-de-espera-hasta-la-atencion",
+      "label": "El **tiempo de espera** hasta la atención"
+     },
+     {
+      "id": "la-atencion-del-asesor-de-soporte",
+      "label": "La atención del **asesor de soporte**"
+     }
+    ]
+   },
+   {
+    "id": "salon",
+    "label": "la operación del salón y los comensales",
+    "promoter": [
+     {
+      "id": "la-toma-de-pedidos-por-mesa",
+      "label": "La toma de **pedidos por mesa**"
+     },
+     {
+      "id": "la-aplicacion-movil",
+      "label": "La **aplicación móvil**"
+     },
+     {
+      "id": "la-impresion-y-configuracion-de-comandas-y-o-pre",
+      "label": "La impresión y configuración de **comandas** y/o **precuentas**"
+     },
+     {
+      "id": "la-venta-por-mostrador",
+      "label": "La **venta por mostrador**"
+     },
+     {
+      "id": "la-configuracion-de-mesas-y-salas",
+      "label": "La **configuración de mesas y salas**"
+     },
+     {
+      "id": "la-emision-de-facturas",
+      "label": "La **emisión de facturas**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "la-configuracion-de-las-salas-y-mesas",
+      "label": "La configuración de las **salas y mesas**"
+     },
+     {
+      "id": "la-toma-de-pedidos-por-mostrador",
+      "label": "La toma de **pedidos por mostrador**"
+     },
+     {
+      "id": "la-configuracion-y-o-emision-de-facturas",
+      "label": "La configuración y/o **emisión de facturas**"
+     },
+     {
+      "id": "la-toma-de-pedidos-por-mesas",
+      "label": "La toma de **pedidos por mesas**"
+     },
+     {
+      "id": "la-aplicacion-movil",
+      "label": "La **aplicación móvil**"
+     },
+     {
+      "id": "la-impresion-de-comandas-y-o-precuentas",
+      "label": "La impresión de **comandas** y/o **precuentas**"
+     }
+    ]
+   },
+   {
+    "id": "costo",
+    "label": "el costo del plan y los módulos de Fudo",
+    "promoter": [
+     {
+      "id": "las-impresoras-u-otros-equipos",
+      "label": "Las **impresoras u otros equipos**"
+     },
+     {
+      "id": "el-precio-del-plan",
+      "label": "El precio del **plan**"
+     },
+     {
+      "id": "descuentos-por-pago-semestral-anual",
+      "label": "Descuentos por **pago semestral/anual**"
+     },
+     {
+      "id": "la-flexibilidad-para-armar-y-ajustar-mi-plan-por",
+      "label": "La flexibilidad para **armar y ajustar mi plan** por módulos"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "el-costo-del-modulo-de-facturacion",
+      "label": "El costo del **módulo de facturación**"
+     },
+     {
+      "id": "el-precio-del-plan",
+      "label": "El precio del **plan**"
+     },
+     {
+      "id": "descuentos-por-pago-semestral-anual",
+      "label": "Descuentos por **pago semestral/anual**"
+     },
+     {
+      "id": "el-precio-de-las-impresoras-u-otros-equipos",
+      "label": "El precio de las **impresoras u otros equipos**"
+     }
+    ]
+   },
+   {
+    "id": "gestion",
+    "label": "la gestión de mi negocio",
+    "promoter": [
+     {
+      "id": "la-configuracion-de-usuarios-y-permisos",
+      "label": "La configuración de **usuarios y permisos**"
+     },
+     {
+      "id": "la-seccion-de-reportes",
+      "label": "La sección de **reportes**"
+     },
+     {
+      "id": "el-control-de-gastos",
+      "label": "El **control de gastos**"
+     },
+     {
+      "id": "la-gestion-de-productos-y-stock",
+      "label": "La gestión de **productos y stock**"
+     },
+     {
+      "id": "la-gestion-de-clientes-y-proveedores",
+      "label": "La gestión de **clientes y proveedores**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "la-gestion-de-usuarios-y-permisos",
+      "label": "La **gestión de usuarios y permisos**"
+     },
+     {
+      "id": "el-control-de-gastos-del-negocio",
+      "label": "El **control de gastos** del negocio"
+     },
+     {
+      "id": "la-gestion-de-productos-y-o-stock",
+      "label": "La **gestión de productos** y/o **stock**"
+     },
+     {
+      "id": "la-seccion-de-reportes",
+      "label": "La sección de **reportes**"
+     },
+     {
+      "id": "la-gestion-de-clientes-y-o-proveedores",
+      "label": "La **gestión de clientes** y/o **proveedores**"
+     }
+    ]
+   },
+   {
+    "id": "rendimiento",
+    "label": "el rendimiento y la seguridad del sistema",
+    "promoter": [
+     {
+      "id": "la-velocidad-del-sistema-al-operar",
+      "label": "La **velocidad** del sistema al operar"
+     },
+     {
+      "id": "puedo-controlar-lo-que-hace-cada-colaborador-en-",
+      "label": "Puedo **controlar** lo que hace cada colaborador en el sistema"
+     },
+     {
+      "id": "la-seguridad-de-mi-informacion-y-mi-negocio",
+      "label": "La **seguridad** de mi información y mi negocio"
+     },
+     {
+      "id": "el-sistema-funciona-como-espero-sin-errores",
+      "label": "El sistema **funciona como espero,** sin errores"
+     },
+     {
+      "id": "la-sincronizacion-entre-mi-computadora-y-tablets",
+      "label": "La **sincronización** entre mi computadora y tablets/móviles"
+     },
+     {
+      "id": "la-estabilidad-del-sistema-sin-caidas",
+      "label": "La **estabilidad** del sistema, sin caídas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "el-sistema-se-pone-lento-o-se-traba",
+      "label": "El sistema se pone **lento** o se traba"
+     },
+     {
+      "id": "mis-impresoras-dejan-de-funcionar-frecuentemente",
+      "label": "Mis **impresoras** dejan de funcionar frecuentemente"
+     },
+     {
+      "id": "hay-errores-que-se-repiten-y-no-se-resuelven",
+      "label": "Hay **errores** que se repiten y no se resuelven"
+     },
+     {
+      "id": "no-puedo-controlar-lo-que-hace-cada-colaborador",
+      "label": "No puedo **controlar** lo que hace cada colaborador"
+     },
+     {
+      "id": "dudas-sobre-la-seguridad-de-mi-informacion-y-mi-",
+      "label": "Dudas sobre la **seguridad** de mi información y mi negocio"
+     },
+     {
+      "id": "caidas-del-sistema-o-deja-de-responder",
+      "label": "**Caídas** del sistema o deja de responder"
+     },
+     {
+      "id": "la-informacion-no-se-actualiza-entre-mi-computad",
+      "label": "La información **no se actualiza** entre mi computadora y tablets/móviles"
+     }
+    ]
+   },
+   {
+    "id": "pagos_comisiones",
+    "label": "las comisiones por cobros de la terminal de cobros",
+    "promoter": {
+     "CL,MX": [
+      {
+       "id": "ausencia-de-costos-fijos-arrienda-o-alquiler",
+       "label": "Ausencia de **costos fijos** (arrienda o alquiler)"
+      },
+      {
+       "id": "la-tasa-por-cobros-con-credito",
+       "label": "La tasa por cobros con **crédito**"
+      },
+      {
+       "id": "la-tasa-por-cobros-con-debito",
+       "label": "La tasa por cobros con **débito**"
+      }
+     ],
+     "AR": [
+      {
+       "id": "la-tasa-por-cobros-con-debito",
+       "label": "La tasa por cobros con **débito**"
+      },
+      {
+       "id": "la-tasa-a-10-dias-por-cobros-con-credito",
+       "label": "La tasa a 10 días por cobros con **crédito**"
+      },
+      {
+       "id": "la-tasa-a-1-dia-por-cobros-con-credito",
+       "label": "La tasa a 1 día por cobros con **crédito**"
+      },
+      {
+       "id": "ausencia-de-costos-fijos-arrienda-o-alquiler",
+       "label": "Ausencia de **costos fijos** (arrienda o alquiler)"
+      }
+     ]
+    },
+    "detractor": {
+     "CL,MX": [
+      {
+       "id": "la-tasa-por-cobros-con-debito",
+       "label": "La tasa por cobros con **débito**"
+      },
+      {
+       "id": "la-tasa-por-cobros-con-credito",
+       "label": "La tasa por cobros con **crédito**"
+      }
+     ],
+     "AR": [
+      {
+       "id": "la-tasa-por-cobros-con-debito",
+       "label": "La tasa por cobros con **débito**"
+      },
+      {
+       "id": "la-tasa-a-1-dia-por-cobros-con-credito",
+       "label": "La tasa a 1 día por cobros con **crédito**"
+      },
+      {
+       "id": "la-tasa-a-10-dias-por-cobros-con-credito",
+       "label": "La tasa a 10 días por cobros con **crédito**"
+      }
+     ]
+    }
+   },
+   {
+    "id": "pagos_depositos",
+    "label": "el depósito de mis ventas con Fudo Pagos",
+    "promoter": [
+     {
+      "id": "simplicidad-y-detalle-en-los-reportes-de-mis-dep",
+      "label": "Simplicidad y detalle en los **reportes de mis depósitos**"
+     },
+     {
+      "id": "recibo-el-dinero-de-mis-ventas-sin-demora",
+      "label": "Recibo el dinero de mis ventas **sin demora**"
+     },
+     {
+      "id": "facilidad-para-configurar-y-o-modificar-la-cuent",
+      "label": "Facilidad para **configurar** y/o **modificar la cuenta** donde recibo los depósitos"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "no-es-posible-configurar-y-o-modificar-la-cuenta",
+      "label": "No es posible **configurar** y/o **modificar la cuenta** donde recibo los depósitos"
+     },
+     {
+      "id": "demoras-y-o-inconsistencias-en-los-depositos",
+      "label": "**Demoras** y/o **inconsistencias** en los depósitos"
+     },
+     {
+      "id": "los-reportes-de-mis-depositos-son-dificiles-de-e",
+      "label": "Los **reportes de mis depósitos** son difíciles de entender y/ no tienen suficiente **detalle**"
+     }
+    ]
+   },
+   {
+    "id": "pagos_dispositivo",
+    "label": "el dispositivo y el flujo de cobro de Fudo Pagos",
+    "promoter": [
+     {
+      "id": "el-dispositivo-acepta-todos-los-medios-de-pago-q",
+      "label": "El dispositivo acepta todos los **medios de pago** que necesito"
+     },
+     {
+      "id": "la-duracion-de-la-bateria-del-dispositivo",
+      "label": "La **duración de la batería** del dispositivo"
+     },
+     {
+      "id": "la-conectividad-sim-y-o-wifi-del-dispositivo",
+      "label": "La **conectividad (sim** y/o Wifi) del dispositivo"
+     },
+     {
+      "id": "la-resolucion-de-la-pantalla-y-o-funcionalidad-t",
+      "label": "La **resolución** de la pantalla y/o **funcionalidad táctil**"
+     },
+     {
+      "id": "el-proceso-del-cobro-es-simple-y-o-sin-demoras",
+      "label": "El **proceso del cobro** es simple y/o sin demoras"
+     },
+     {
+      "id": "facilidad-y-u-opciones-para-configurar-el-dispos",
+      "label": "Facilidad y/u opciones para **configurar el dispositivo**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "no-estoy-conforme-con-la-definicion-de-la-pantal",
+      "label": "No estoy conforme con la **definición de la pantalla** y/o su **función táctil**"
+     },
+     {
+      "id": "errores-y-o-intermitencias-en-el-proceso-de-cobr",
+      "label": "Errores y/o intermitencias en el **proceso de cobro**"
+     },
+     {
+      "id": "la-bateria-del-dispositivo-no-dura-lo-suficiente",
+      "label": "La **batería del dispositivo** no dura lo suficiente"
+     },
+     {
+      "id": "uno-o-mas-medios-de-pago-que-necesito-no-son-ace",
+      "label": "Uno o más **medios de pago** que necesito no son aceptados por el dispositivo"
+     },
+     {
+      "id": "intermitencias-o-dificultades-con-la-conectivida",
+      "label": "Intermitencias o dificultades con la **conectividad (sim** y/o Wifi) del dispositivo"
+     },
+     {
+      "id": "tengo-dificultades-para-configurar-y-o-usar-el-d",
+      "label": "Tengo dificultades para **configurar** y/o **usar el dispositivo**"
+     }
+    ]
+   },
+   {
+    "id": "pagos_integracion",
+    "label": "la integración de Fudo Pagos con mi sistema Fudo",
+    "promoter": [
+     {
+      "id": "editar-la-cuenta-de-la-mesa-y-o-dividir-la-cuent",
+      "label": "**Editar la cuenta** de la mesa y/o **dividir la cuenta** para diferentes comensales"
+     },
+     {
+      "id": "agilizar-el-cierre-de-caja-o-la-conciliacion-de-",
+      "label": "Agilizar el **cierre de caja** o la **conciliación de ventas**"
+     },
+     {
+      "id": "posibilidad-de-facturar-la-venta-luego-del-cobro",
+      "label": "Posibilidad de **facturar la venta luego del cobro** desde la terminal"
+     },
+     {
+      "id": "posibilidad-de-tomar-el-pedido-e-imprimir-comand",
+      "label": "Posibilidad de **tomar el pedido** e **imprimir comandas** desde la terminal"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "solo-uso-la-terminal-para-el-momento-del-cobro",
+      "label": "Sólo uso la terminal para el momento del cobro"
+     },
+     {
+      "id": "problemas-al-facturar-la-venta-luego-del-cobro-d",
+      "label": "Problemas al **facturar la venta luego del cobro** desde la terminal"
+     },
+     {
+      "id": "problemas-al-tomar-el-pedido-y-o-imprimir-la-com",
+      "label": "Problemas al **tomar el pedido** y/o **imprimir la comanda** desde la terminal"
+     },
+     {
+      "id": "el-cierre-de-caja-o-la-conciliacion-de-ventas-pr",
+      "label": "El **cierre de caja** o la **conciliación de ventas** presenta problemas con la integración"
+     },
+     {
+      "id": "editar-y-o-dividir-ventas-desde-la-terminal-es-c",
+      "label": "**Editar** y/o **dividir ventas** desde la terminal es confuso"
+     }
+    ]
+   },
+   {
+    "id": "td_costo",
+    "label": "las comisiones y costos de los pedidos de mi tienda online",
+    "promoter": {
+     "AR,CL": [
+      {
+       "id": "claridad-sobre-los-costos-y-comisiones-asociadas",
+       "label": "**Claridad** sobre los costos y comisiones asociadas a \"Tu Delivery\""
+      },
+      {
+       "id": "las-comisiones-por-pedido-de-mi-tienda-online",
+       "label": "Las **comisiones** por pedido de mi tienda online"
+      },
+      {
+       "id": "los-plazos-y-o-metodos-de-pago-del-servicio",
+       "label": "Los **plazos** y/o **métodos de pago** del servicio"
+      }
+     ],
+     "CO": [
+      {
+       "id": "los-plazos-y-o-metodos-de-pago-del-servicio",
+       "label": "Los **plazos** y/o **métodos de pago** del servicio"
+      },
+      {
+       "id": "claridad-sobre-los-costos-y-comisiones-asociadas",
+       "label": "**Claridad** sobre los costos y comisiones asociadas a \"Tu Delivery\""
+      },
+      {
+       "id": "el-costo-del-modulo-de-tu-delivery",
+       "label": "El **costo** del módulo de \"Tu Delivery\""
+      }
+     ]
+    },
+    "detractor": {
+     "AR,CL": [
+      {
+       "id": "las-comisiones-por-pedido-de-tu-delivery",
+       "label": "Las **comisiones** por pedido de \"Tu Delivery\""
+      },
+      {
+       "id": "no-entiendo-el-resto-de-costos-comisiones-asocia",
+       "label": "No entiendo el **resto de costos/comisiones** asociadas a \"Tu Delivery\""
+      },
+      {
+       "id": "el-cobro-de-la-tasa-de-servicio-al-comensal",
+       "label": "El cobro de la **tasa de servicio** al comensal"
+      },
+      {
+       "id": "los-plazos-y-o-metodos-de-pago-no-son-convenient",
+       "label": "Los **plazos** y/o **métodos de pago** no son convenientes"
+      }
+     ],
+     "CO": [
+      {
+       "id": "los-plazos-y-o-metodos-de-pago-no-son-convenient",
+       "label": "Los **plazos** y/o **métodos de pago** no son convenientes"
+      },
+      {
+       "id": "el-costo-del-modulo-de-tu-delivery",
+       "label": "El **costo** del módulo de \"Tu Delivery\""
+      },
+      {
+       "id": "no-entiendo-el-resto-de-costos-comisiones-asocia",
+       "label": "No entiendo el **resto de costos/comisiones** asociadas a \"Tu Delivery\""
+      }
+     ]
+    }
+   },
+   {
+    "id": "td_tienda",
+    "label": "la configuración de mi tienda online",
+    "promoter": [
+     {
+      "id": "posibilidad-de-configurar-metodos-de-pago-para-e",
+      "label": "Posibilidad de configurar **métodos de pago** para el comensal"
+     },
+     {
+      "id": "facilidad-para-configurar-zonas-y-costos-de-envi",
+      "label": "Facilidad para configurar **zonas** y **costos de envío** para el comensal"
+     },
+     {
+      "id": "claridad-de-los-costos-asociados-al-metodo-de-pa",
+      "label": "**Claridad** de los costos asociados al método de pago elegido por el comensal"
+     },
+     {
+      "id": "facilidad-para-configurar-los-horarios-y-o-la-di",
+      "label": "Facilidad para configurar los **horarios** y/o la **disponibilidad de productos**"
+     },
+     {
+      "id": "la-posibilidad-de-personalizar-el-estilo-de-mi-t",
+      "label": "La posibilidad de **personalizar** el estilo de mi tienda"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "la-configuracion-de-horarios-y-disponibilidad-de",
+      "label": "La configuración de **horarios** y **disponibilidad de productos** es limitada"
+     },
+     {
+      "id": "los-metodos-de-pago-ofrecidos-al-comensal-no-son",
+      "label": "Los **métodos de pago** ofrecidos al comensal no son suficientes"
+     },
+     {
+      "id": "los-costos-asociados-al-metodo-de-pago-elegido-p",
+      "label": "Los **costos asociados** al método de pago elegido por el comensal"
+     },
+     {
+      "id": "encuentro-dificultades-al-configurar-el-estilo-d",
+      "label": "Encuentro dificultades al configurar el **estilo** de mi tienda online"
+     },
+     {
+      "id": "no-entiendo-como-configurar-las-zonas-y-o-costos",
+      "label": "No entiendo cómo configurar las **zonas** y/o **costos de envío** para el comensal"
+     }
+    ]
+   },
+   {
+    "id": "td_integracion",
+    "label": "la integración de Tu Delivery con mi sistema Fudo",
+    "promoter": [
+     {
+      "id": "configuracion-del-menu-de-mi-tienda-online-desde",
+      "label": "Configuración del **menú** de mi tienda online desde mi sistema Fudo"
+     },
+     {
+      "id": "poder-gestionar-los-pedidos-desde-mi-sistema-fud",
+      "label": "Poder **gestionar los pedidos** desde mi sistema Fudo"
+     },
+     {
+      "id": "contar-con-los-resultados-de-tu-delivery-en-los-",
+      "label": "Contar con los **resultados** de \"Tu Delivery\" en los reportes de mi sistema Fudo"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "no-estoy-conforme-con-la-visibilidad-de-tu-deliv",
+      "label": "No estoy conforme con la **visibilidad** de \"Tu Delivery\" en los reportes de mi sistema Fudo"
+     },
+     {
+      "id": "dificultad-para-gestionar-los-pedidos-de-la-tien",
+      "label": "Dificultad para **gestionar los pedidos** de la tienda online desde mi sistema Fudo"
+     },
+     {
+      "id": "dificultad-para-configurar-el-menu-de-la-tienda-",
+      "label": "Dificultad para configurar el **menú de la tienda** desde mi sistema Fudo"
+     }
+    ]
+   },
+   {
+    "id": "td_logistica",
+    "label": "el servicio logístico integrado",
+    "promoter": [
+     {
+      "id": "resolucion-de-consultas-por-estado-de-entregas",
+      "label": "**Resolución de consultas** por estado de entregas"
+     },
+     {
+      "id": "facilidad-para-solicitar-y-gestionar-una-entrega",
+      "label": "Facilidad para **solicitar** y **gestionar** una entrega"
+     },
+     {
+      "id": "costo-de-la-entrega-del-servicio-logistico",
+      "label": "**Costo de la entrega** del servicio logístico"
+     },
+     {
+      "id": "disponibilidad-de-repartidores",
+      "label": "**Disponibilidad** de repartidores"
+     },
+     {
+      "id": "cobertura-de-envios-en-mi-zona",
+      "label": "**Cobertura** de envíos en mi zona"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "no-estoy-conforme-con-la-atencion-por-entregas",
+      "label": "No estoy conforme con la **atención por entregas**"
+     },
+     {
+      "id": "los-servicios-logisticos-ofrecidos-no-tienen-cob",
+      "label": "Los servicios logísticos ofrecidos no tienen **cobertura en mi zona**"
+     },
+     {
+      "id": "la-disponibilidad-de-repartidores-es-insuficient",
+      "label": "La **disponibilidad de repartidores** es insuficiente"
+     },
+     {
+      "id": "costo-de-la-entrega-del-servicio-logistico",
+      "label": "**Costo de la entrega** del servicio logístico"
+     },
+     {
+      "id": "dificultad-para-solicitar-y-o-gestionar-una-entr",
+      "label": "Dificultad para **solicitar** y/o **gestionar una entrega**"
+     }
+    ]
+   },
+   {
+    "id": "td_marketing",
+    "label": "las herramientas de marketing",
+    "promoter": [
+     {
+      "id": "posibilidad-de-realizar-campanas-por-whatsapp",
+      "label": "Posibilidad de realizar **campañas por whatsapp**"
+     },
+     {
+      "id": "claridad-sobre-los-costos-aplicados-por-mensajes",
+      "label": "**Claridad** sobre los costos aplicados por mensajes de WhatsApp"
+     },
+     {
+      "id": "acceso-a-reportes-de-mis-clientes-de-la-tienda-o",
+      "label": "Acceso a **reportes de mis clientes** de la tienda online"
+     },
+     {
+      "id": "posibilidad-de-emitir-cupones-con-descuentos-en-",
+      "label": "Posibilidad de emitir **cupones con descuentos** en mi tienda online"
+     },
+     {
+      "id": "posibilidad-de-integrar-ads-de-meta-pixel-con-mi",
+      "label": "Posibilidad de integrar **ads de meta (pixel)** con mi tienda online y aumentar las ventas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "la-integracion-con-ads-de-meta-pixel-no-funciona",
+      "label": "La integración con **ads de meta (pixel)** no funciona o es difícil de configurar"
+     },
+     {
+      "id": "las-campanas-por-whatsapp-son-limitadas-o-difici",
+      "label": "Las **campañas por whatsapp** son limitadas o difíciles de usar"
+     },
+     {
+      "id": "las-estadisticas-de-mis-clientes-de-tienda-onlin",
+      "label": "Las **estadísticas de mis clientes** de tienda online no son suficientes"
+     },
+     {
+      "id": "no-estoy-satisfecho-a-con-la-emision-de-cupones-",
+      "label": "No estoy satisfecho/a con la emisión de **cupones con descuento** en mi tienda online"
+     },
+     {
+      "id": "no-entiendo-los-costos-aplicados-por-el-envio-de",
+      "label": "No entiendo los **costos aplicados** por el envío de mensajes de WhatsApp"
+     }
+    ]
+   },
+   {
+    "id": "td_agente",
+    "label": "el agente de ventas con IA",
+    "promoter": [
+     {
+      "id": "facilidad-para-vincular-y-o-configurar-el-agente",
+      "label": "Facilidad para **vincular** y/o **configurar** el agente de ventas con **ia**"
+     },
+     {
+      "id": "calidad-de-resolucion-de-consultas-de-comensales",
+      "label": "Calidad de **resolución de consultas** de comensales"
+     },
+     {
+      "id": "capacidad-de-automatizar-la-toma-de-pedidos-y-co",
+      "label": "Capacidad de **automatizar la toma de pedidos** y convertirlos a ventas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "el-agente-de-ventas-con-ia-no-responde-correctam",
+      "label": "El agente de ventas con **ia no responde correctamente**"
+     },
+     {
+      "id": "nunca-pude-vincular-y-o-configurar-el-agente-de-",
+      "label": "Nunca pude **vincular** y/o **configurar** el agente de ventas con **ia**"
+     },
+     {
+      "id": "el-agente-de-ventas-con-ia-me-genera-mas-trabajo",
+      "label": "El agente de ventas con **ia** me genera **más trabajo que antes**"
+     },
+     {
+      "id": "parece-correctamente-configurado-pero-no-contest",
+      "label": "Parece correctamente configurado pero **no contesta los mensajes**"
+     }
+    ]
+   },
+   {
+    "id": "da_configuracion",
+    "label": "la configuración de la integración con apps de delivery",
+    "promoter": [
+     {
+      "id": "los-productos-de-la-app-se-asocian-bien-con-los-",
+      "label": "Los **productos** de la app se asocian bien con los de Fudo"
+     },
+     {
+      "id": "puedo-mantener-mi-tienda-actualizada-desde-fudo-",
+      "label": "Puedo **mantener mi tienda** actualizada desde Fudo (productos, precios, horarios)"
+     },
+     {
+      "id": "activar-la-integracion-fue-simple-y-rapido",
+      "label": "**Activar la integración** fue simple y rápido"
+     },
+     {
+      "id": "puedo-gestionar-varias-tiendas-o-locales-sin-pro",
+      "label": "Puedo gestionar **varias tiendas o locales** sin problemas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "el-proceso-para-activar-la-integracion-fue-lento",
+      "label": "El proceso para **activar la integración** fue lento o complicado"
+     },
+     {
+      "id": "tengo-que-entrar-a-la-app-para-cambiar-productos",
+      "label": "Tengo que entrar a la app para cambiar **productos, precios u horarios**"
+     },
+     {
+      "id": "me-llegan-productos-genericos-porque-no-se-asoci",
+      "label": "Me llegan **productos genéricos** porque no se asocian bien con Fudo"
+     },
+     {
+      "id": "me-cuesta-gestionar-varias-tiendas-o-locales-int",
+      "label": "Me cuesta gestionar **varias tiendas o locales** integrados"
+     }
+    ]
+   },
+   {
+    "id": "da_pedidos",
+    "label": "la recepción y gestión de pedidos de las apps",
+    "promoter": [
+     {
+      "id": "todos-los-pedidos-ingresan-sin-fallas",
+      "label": "**Todos los pedidos ingresan** sin fallas"
+     },
+     {
+      "id": "las-comandas-de-los-pedidos-de-apps-se-imprimen-",
+      "label": "Las **comandas** de los pedidos de apps se imprimen bien y a tiempo"
+     },
+     {
+      "id": "los-estados-del-pedido-coinciden-con-la-app-y-ca",
+      "label": "Los **estados del pedido** coinciden con la app y cancelar desde Fudo es simple"
+     },
+     {
+      "id": "los-pedidos-llegan-a-fudo-al-instante",
+      "label": "Los pedidos **llegan a fudo al instante**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "los-estados-del-pedido-no-coinciden-con-la-app-o",
+      "label": "Los **estados del pedido** no coinciden con la app o me cuesta cancelarlos"
+     },
+     {
+      "id": "los-pedidos-tardan-en-llegar-a-fudo",
+      "label": "Los pedidos **tardan en llegar** a Fudo"
+     },
+     {
+      "id": "hay-pedidos-que-no-ingresan-o-se-duplican",
+      "label": "Hay pedidos que **no ingresan o se duplican**"
+     },
+     {
+      "id": "las-comandas-de-los-pedidos-de-apps-no-se-imprim",
+      "label": "Las **comandas** de los pedidos de apps no se imprimen o salen con errores"
+     }
+    ]
+   },
+   {
+    "id": "da_montos",
+    "label": "los montos, pagos y reportes de los pedidos de apps",
+    "promoter": [
+     {
+      "id": "los-montos-de-cada-pedido-se-registran-correctam",
+      "label": "Los **montos** de cada pedido se registran correctamente"
+     },
+     {
+      "id": "la-facturacion-de-los-pedidos-de-apps-funciona-b",
+      "label": "La **facturación** de los pedidos de apps funciona bien"
+     },
+     {
+      "id": "los-medios-de-pago-de-cada-pedido-se-registran-b",
+      "label": "Los **medios de pago** de cada pedido se registran bien"
+     },
+     {
+      "id": "las-ventas-en-fudo-coinciden-con-lo-que-me-paga-",
+      "label": "Las **ventas en fudo coinciden** con lo que me paga la app"
+     },
+     {
+      "id": "los-reportes-me-muestran-bien-las-ventas-de-cada",
+      "label": "Los **reportes** me muestran bien las ventas de cada app"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "los-reportes-no-me-dan-la-visibilidad-que-necesi",
+      "label": "Los **reportes** no me dan la visibilidad que necesito por app"
+     },
+     {
+      "id": "tengo-problemas-para-facturar-los-pedidos-de-app",
+      "label": "Tengo problemas para **facturar** los pedidos de apps"
+     },
+     {
+      "id": "los-medios-de-pago-de-los-pedidos-se-registran-m",
+      "label": "Los **medios de pago** de los pedidos se registran mal"
+     },
+     {
+      "id": "los-montos-de-los-pedidos-descuentos-promociones",
+      "label": "Los **montos** de los pedidos (descuentos, promociones, envío) no coinciden"
+     },
+     {
+      "id": "las-ventas-en-fudo-no-coinciden-con-lo-que-me-pa",
+      "label": "Las **ventas en fudo no coinciden** con lo que me paga la app"
+     }
+    ]
+   },
+   {
+    "id": "da_costo",
+    "label": "el costo del módulo para recibir pedidos de apps de delivery",
+    "promoter": [],
+    "detractor": []
+   }
+  ]
+ },
+ "deli": {
+  "lang": "pt",
+  "motivos": [
+   {
+    "id": "atendimento",
+    "label": "o atendimento ao cliente",
+    "promoter": [
+     {
+      "id": "tempo-de-espera-para-receber-uma-resposta",
+      "label": "**Tempo de espera** para receber uma resposta"
+     },
+     {
+      "id": "responsividade-do-suporte-tecnico",
+      "label": "Responsividade do **suporte técnico**"
+     },
+     {
+      "id": "centro-de-ajuda",
+      "label": "**Centro de ajuda**"
+     },
+     {
+      "id": "suporte-do-meu-gerente-de-conta",
+      "label": "Suporte do meu **gerente de conta**"
+     },
+     {
+      "id": "assistente-virtual-chatbot",
+      "label": "**Assistente virtual/chatbot**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "tempo-de-espera-para-receber-uma-resposta",
+      "label": "**Tempo de espera** para receber uma resposta"
+     },
+     {
+      "id": "responsividade-do-suporte-tecnico",
+      "label": "Responsividade do **suporte técnico**"
+     },
+     {
+      "id": "centro-de-ajuda",
+      "label": "**Centro de ajuda**"
+     },
+     {
+      "id": "suporte-do-meu-gerente-de-conta",
+      "label": "Suporte do meu **gerente de conta**"
+     },
+     {
+      "id": "assistente-virtual-chatbot",
+      "label": "**Assistente virtual/chatbot**"
+     }
+    ]
+   },
+   {
+    "id": "custo",
+    "label": "o custo do sistema",
+    "promoter": [
+     {
+      "id": "flexibilidade-em-metodos-e-ou-prazos-de-pagament",
+      "label": "Flexibilidade em **métodos** e/ou **prazos de pagamento**"
+     },
+     {
+      "id": "o-preco-dos-modulos",
+      "label": "O **preço dos módulos**"
+     },
+     {
+      "id": "o-custo-de-emissao-fiscal",
+      "label": "O custo de **emissão fiscal**"
+     },
+     {
+      "id": "o-custo-do-plano",
+      "label": "O custo do **plano**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "flexibilidade-em-metodos-e-ou-prazos-de-pagament",
+      "label": "Flexibilidade em **métodos** e/ou **prazos de pagamento**"
+     },
+     {
+      "id": "o-preco-dos-modulos",
+      "label": "O **preço dos módulos**"
+     },
+     {
+      "id": "o-custo-de-emissao-fiscal",
+      "label": "O custo de **emissão fiscal**"
+     },
+     {
+      "id": "o-custo-do-plano",
+      "label": "O custo do **plano**"
+     }
+    ]
+   },
+   {
+    "id": "salao",
+    "label": "as ferramentas para atender no salão",
+    "promoter": [
+     {
+      "id": "a-impressao-e-configuracao-de-pedidos-e-pre-cont",
+      "label": "A impressão e configuração de **pedidos e pré-contas**"
+     },
+     {
+      "id": "modulo-comandas-individuais",
+      "label": "**Módulo comandas individuais**"
+     },
+     {
+      "id": "venda-em-balcao",
+      "label": "**Venda em balcão**"
+     },
+     {
+      "id": "o-aplicativo-movel",
+      "label": "O **aplicativo móvel**"
+     },
+     {
+      "id": "modulo-mesas",
+      "label": "**Módulo mesas**"
+     },
+     {
+      "id": "emissao-de-nfce-e-nfe",
+      "label": "**Emissão** de NFCe e NFe"
+     },
+     {
+      "id": "pagamentos-integrados-em-maquininhas",
+      "label": "Pagamentos integrados em **maquininhas**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "a-impressao-e-configuracao-de-pedidos-e-pre-cont",
+      "label": "A impressão e configuração de **pedidos e pré-contas**"
+     },
+     {
+      "id": "modulo-comandas-individuais",
+      "label": "**Módulo comandas individuais**"
+     },
+     {
+      "id": "venda-em-balcao",
+      "label": "**Venda em balcão**"
+     },
+     {
+      "id": "o-aplicativo-movel",
+      "label": "O **aplicativo móvel**"
+     },
+     {
+      "id": "modulo-mesas",
+      "label": "**Módulo mesas**"
+     },
+     {
+      "id": "emissao-de-nfce-e-nfe",
+      "label": "**Emissão** de NFCe e NFe"
+     },
+     {
+      "id": "pagamentos-integrados-em-maquininhas",
+      "label": "Pagamentos integrados em **maquininhas**"
+     }
+    ]
+   },
+   {
+    "id": "gestao",
+    "label": "a gestão do negócio",
+    "promoter": [
+     {
+      "id": "demonstrativo-de-resultado-do-exercicio",
+      "label": "Demonstrativo de **resultado do exercício**"
+     },
+     {
+      "id": "controle-de-permissoes-e-configuracoes-do-sistem",
+      "label": "Controle de **permissões e configurações** do sistema"
+     },
+     {
+      "id": "relatorios-e-indicadores",
+      "label": "**Relatórios e indicadores**"
+     },
+     {
+      "id": "gestao-de-estoque-e-catalogo-de-produtos",
+      "label": "Gestão de **estoque** e **catálogo de produtos**"
+     },
+     {
+      "id": "gestao-de-fornecedores-e-despesas",
+      "label": "Gestão de **fornecedores e despesas**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "demonstrativo-de-resultado-do-exercicio",
+      "label": "Demonstrativo de **resultado do exercício**"
+     },
+     {
+      "id": "controle-de-permissoes-e-configuracoes-do-sistem",
+      "label": "Controle de **permissões e configurações** do sistema"
+     },
+     {
+      "id": "relatorios-e-indicadores",
+      "label": "**Relatórios e indicadores**"
+     },
+     {
+      "id": "gestao-de-estoque-e-catalogo-de-produtos",
+      "label": "Gestão de **estoque** e **catálogo de produtos**"
+     },
+     {
+      "id": "gestao-de-fornecedores-e-despesas",
+      "label": "Gestão de **fornecedores e despesas**"
+     }
+    ]
+   },
+   {
+    "id": "desempenho",
+    "label": "o desempenho e a segurança do sistema",
+    "promoter": [
+     {
+      "id": "minhas-impressoras-param-de-funcionar-com-freque",
+      "label": "Minhas **impressoras** param de funcionar com frequência"
+     },
+     {
+      "id": "a-sincronizacao-entre-meu-computador-e-tablets-c",
+      "label": "A **sincronização** entre meu computador e tablets/celulares"
+     },
+     {
+      "id": "a-seguranca-das-minhas-informacoes-e-do-meu-nego",
+      "label": "A **segurança** das minhas informações e do meu negócio"
+     },
+     {
+      "id": "o-controle-do-que-cada-colaborador-faz-no-sistem",
+      "label": "O **controle** do que cada colaborador faz no sistema"
+     },
+     {
+      "id": "a-velocidade-do-sistema",
+      "label": "A **velocidade** do sistema"
+     },
+     {
+      "id": "o-funcionamento-do-sistema-sem-erros",
+      "label": "O **funcionamento** do sistema sem erros"
+     },
+     {
+      "id": "a-estabilidade-do-sistema-quedas-ou-travamentos",
+      "label": "A **estabilidade** do sistema (quedas ou travamentos)"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "minhas-impressoras-param-de-funcionar-com-freque",
+      "label": "Minhas **impressoras** param de funcionar com frequência"
+     },
+     {
+      "id": "a-sincronizacao-entre-meu-computador-e-tablets-c",
+      "label": "A **sincronização** entre meu computador e tablets/celulares"
+     },
+     {
+      "id": "a-seguranca-das-minhas-informacoes-e-do-meu-nego",
+      "label": "A **segurança** das minhas informações e do meu negócio"
+     },
+     {
+      "id": "o-controle-do-que-cada-colaborador-faz-no-sistem",
+      "label": "O **controle** do que cada colaborador faz no sistema"
+     },
+     {
+      "id": "a-velocidade-do-sistema",
+      "label": "A **velocidade** do sistema"
+     },
+     {
+      "id": "o-funcionamento-do-sistema-sem-erros",
+      "label": "O **funcionamento** do sistema sem erros"
+     },
+     {
+      "id": "a-estabilidade-do-sistema-quedas-ou-travamentos",
+      "label": "A **estabilidade** do sistema (quedas ou travamentos)"
+     }
+    ]
+   },
+   {
+    "id": "da_configuracao",
+    "label": "a configuração da integração com os apps de delivery",
+    "promoter": [
+     {
+      "id": "os-produtos-do-app-se-associam-bem-aos-do-deli",
+      "label": "Os **produtos** do app se associam bem aos do Deli"
+     },
+     {
+      "id": "consigo-manter-minha-loja-atualizada-pelo-deli-p",
+      "label": "Consigo **manter minha loja** atualizada pelo Deli (produtos, preços, horários e estoque)"
+     },
+     {
+      "id": "ativar-a-integracao-foi-simples-e-rapido",
+      "label": "**Ativar a integração** foi simples e rápido"
+     },
+     {
+      "id": "consigo-gerenciar-varias-lojas-ou-unidades-sem-p",
+      "label": "Consigo gerenciar **várias lojas ou unidades** sem problemas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "o-processo-para-ativar-a-integracao-foi-lento-ou",
+      "label": "O processo para **ativar a integração** foi lento ou complicado"
+     },
+     {
+      "id": "preciso-entrar-no-app-para-alterar-produtos-prec",
+      "label": "Preciso entrar no app para alterar **produtos, preços, horários ou estoque**"
+     },
+     {
+      "id": "chegam-produtos-genericos-porque-nao-se-associam",
+      "label": "Chegam **produtos genéricos** porque não se associam bem ao Deli"
+     },
+     {
+      "id": "tenho-dificuldade-para-gerenciar-varias-lojas-ou",
+      "label": "Tenho dificuldade para gerenciar **várias lojas ou unidades** integradas"
+     }
+    ]
+   },
+   {
+    "id": "da_pedidos",
+    "label": "o recebimento e a gestão dos pedidos dos apps",
+    "promoter": [
+     {
+      "id": "todos-os-pedidos-entram-sem-falhas",
+      "label": "**Todos os pedidos entram** sem falhas"
+     },
+     {
+      "id": "as-comandas-dos-pedidos-dos-apps-sao-impressas-c",
+      "label": "As **comandas** dos pedidos dos apps são impressas corretamente e a tempo"
+     },
+     {
+      "id": "os-status-do-pedido-coincidem-com-o-app-e-cancel",
+      "label": "Os **status do pedido** coincidem com o app e cancelar pelo Deli é simples"
+     },
+     {
+      "id": "os-pedidos-chegam-ao-deli-na-hora",
+      "label": "Os pedidos **chegam ao Deli na hora**"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "os-status-do-pedido-nao-coincidem-com-o-app-ou-t",
+      "label": "Os **status do pedido** não coincidem com o app ou tenho dificuldade para cancelar"
+     },
+     {
+      "id": "os-pedidos-demoram-para-chegar-ao-deli",
+      "label": "Os pedidos **demoram para chegar** ao Deli"
+     },
+     {
+      "id": "ha-pedidos-que-nao-entram-ou-sao-duplicados",
+      "label": "Há pedidos que **não entram ou são duplicados**"
+     },
+     {
+      "id": "as-comandas-dos-pedidos-dos-apps-nao-sao-impress",
+      "label": "As **comandas** dos pedidos dos apps não são impressas ou saem com erros"
+     }
+    ]
+   },
+   {
+    "id": "da_valores",
+    "label": "os valores, pagamentos e relatórios dos pedidos dos apps",
+    "promoter": [
+     {
+      "id": "os-valores-de-cada-pedido-sao-registrados-corret",
+      "label": "Os **valores** de cada pedido são registrados corretamente"
+     },
+     {
+      "id": "a-emissao-de-notas-fiscais-dos-pedidos-dos-apps-",
+      "label": "A **emissão de notas fiscais** dos pedidos dos apps funciona bem"
+     },
+     {
+      "id": "as-formas-de-pagamento-de-cada-pedido-sao-regist",
+      "label": "As **formas de pagamento** de cada pedido são registradas corretamente"
+     },
+     {
+      "id": "as-vendas-no-deli-batem-com-o-que-o-app-me-repas",
+      "label": "As **vendas no Deli batem** com o que o app me repassa"
+     },
+     {
+      "id": "os-relatorios-mostram-bem-as-vendas-de-cada-app",
+      "label": "Os **relatórios** mostram bem as vendas de cada app"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "os-relatorios-nao-me-dao-a-visibilidade-de-que-p",
+      "label": "Os **relatórios** não me dão a visibilidade de que preciso por app"
+     },
+     {
+      "id": "tenho-problemas-para-emitir-notas-fiscais-dos-pe",
+      "label": "Tenho problemas para **emitir notas fiscais** dos pedidos dos apps"
+     },
+     {
+      "id": "as-formas-de-pagamento-dos-pedidos-sao-registrad",
+      "label": "As **formas de pagamento** dos pedidos são registradas incorretamente"
+     },
+     {
+      "id": "os-valores-dos-pedidos-descontos-promocoes-frete",
+      "label": "Os **valores** dos pedidos (descontos, promoções, frete) não batem"
+     },
+     {
+      "id": "as-vendas-no-deli-nao-batem-com-o-que-o-app-me-r",
+      "label": "As **vendas no Deli não batem** com o que o app me repassa"
+     }
+    ]
+   },
+   {
+    "id": "td_loja",
+    "label": "a configuração da minha loja online",
+    "promoter": [
+     {
+      "id": "possibilidade-de-configurar-formas-de-pagamento-",
+      "label": "Possibilidade de configurar **formas de pagamento** para o cliente"
+     },
+     {
+      "id": "facilidade-para-configurar-zonas-e-taxas-de-entr",
+      "label": "Facilidade para configurar **zonas** e **taxas de entrega** para o cliente"
+     },
+     {
+      "id": "clareza-dos-custos-associados-a-forma-de-pagamen",
+      "label": "**Clareza** dos custos associados à forma de pagamento escolhida pelo cliente"
+     },
+     {
+      "id": "facilidade-para-configurar-os-horarios-e-ou-a-di",
+      "label": "Facilidade para configurar os **horários** e/ou a **disponibilidade dos produtos**"
+     },
+     {
+      "id": "a-possibilidade-de-personalizar-o-estilo-da-minh",
+      "label": "A possibilidade de **personalizar** o estilo da minha loja online"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "a-configuracao-de-horarios-e-disponibilidade-dos",
+      "label": "A configuração de **horários** e **disponibilidade dos produtos** é limitada"
+     },
+     {
+      "id": "as-formas-de-pagamento-oferecidas-ao-cliente-nao",
+      "label": "As **formas de pagamento** oferecidas ao cliente não são suficientes"
+     },
+     {
+      "id": "os-custos-associados-a-forma-de-pagamento-escolh",
+      "label": "Os **custos associados** à forma de pagamento escolhida pelo cliente"
+     },
+     {
+      "id": "tenho-dificuldade-para-configurar-o-estilo-da-mi",
+      "label": "Tenho dificuldade para configurar o **estilo** da minha loja online"
+     },
+     {
+      "id": "nao-entendo-como-configurar-as-zonas-e-ou-taxas-",
+      "label": "Não entendo como configurar as **zonas** e/ou **taxas de entrega** para o cliente"
+     }
+    ]
+   },
+   {
+    "id": "td_integracao",
+    "label": "a integração da loja online com meu sistema Deli",
+    "promoter": [
+     {
+      "id": "configuracao-do-cardapio-da-minha-loja-online-a-",
+      "label": "Configuração do **cardápio** da minha loja online a partir do meu sistema Deli"
+     },
+     {
+      "id": "poder-gerenciar-os-pedidos-a-partir-do-meu-siste",
+      "label": "Poder **gerenciar os pedidos** a partir do meu sistema Deli"
+     },
+     {
+      "id": "contar-com-os-resultados-do-seu-delivery-proprio",
+      "label": "Contar com os **resultados** do \"Seu Delivery Próprio\" nos relatórios do meu sistema Deli"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "nao-estou-satisfeito-a-com-a-visibilidade-do-seu",
+      "label": "Não estou satisfeito(a) com a **visibilidade** do \"Seu Delivery Próprio\" nos relatórios do meu sistema Deli"
+     },
+     {
+      "id": "dificuldade-para-gerenciar-os-pedidos-da-loja-on",
+      "label": "Dificuldade para **gerenciar os pedidos** da loja online a partir do meu sistema Deli"
+     },
+     {
+      "id": "dificuldade-para-configurar-o-cardapio-da-minha-",
+      "label": "Dificuldade para configurar o **cardápio** da minha loja online a partir do meu sistema Deli"
+     }
+    ]
+   },
+   {
+    "id": "td_logistica",
+    "label": "o serviço logístico integrado",
+    "promoter": [
+     {
+      "id": "resolucao-de-duvidas-sobre-o-status-das-entregas",
+      "label": "**Resolução de dúvidas** sobre o status das entregas"
+     },
+     {
+      "id": "facilidade-para-solicitar-e-gerenciar-uma-entreg",
+      "label": "Facilidade para **solicitar** e **gerenciar** uma entrega"
+     },
+     {
+      "id": "custo-da-entrega-do-servico-logistico",
+      "label": "**Custo da entrega** do serviço logístico"
+     },
+     {
+      "id": "disponibilidade-de-entregadores",
+      "label": "**Disponibilidade** de entregadores"
+     },
+     {
+      "id": "cobertura-de-entregas-na-minha-regiao",
+      "label": "**Cobertura** de entregas na minha região"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "nao-estou-satisfeito-a-com-o-atendimento-sobre-e",
+      "label": "Não estou satisfeito(a) com o **atendimento sobre entregas**"
+     },
+     {
+      "id": "os-servicos-logisticos-oferecidos-nao-tem-cobert",
+      "label": "Os serviços logísticos oferecidos não têm **cobertura na minha região**"
+     },
+     {
+      "id": "a-disponibilidade-de-entregadores-e-insuficiente",
+      "label": "A **disponibilidade de entregadores** é insuficiente"
+     },
+     {
+      "id": "custo-da-entrega-do-servico-logistico",
+      "label": "**Custo da entrega** do serviço logístico"
+     },
+     {
+      "id": "dificuldade-para-solicitar-e-ou-gerenciar-uma-en",
+      "label": "Dificuldade para **solicitar** e/ou **gerenciar uma entrega**"
+     }
+    ]
+   },
+   {
+    "id": "td_marketing",
+    "label": "as ferramentas de marketing",
+    "promoter": [
+     {
+      "id": "possibilidade-de-fazer-campanhas-por-whatsapp",
+      "label": "Possibilidade de fazer **campanhas por WhatsApp**"
+     },
+     {
+      "id": "clareza-sobre-os-custos-cobrados-pelas-mensagens",
+      "label": "**Clareza** sobre os custos cobrados pelas mensagens de WhatsApp"
+     },
+     {
+      "id": "acesso-a-relatorios-dos-meus-clientes-da-loja-on",
+      "label": "Acesso a **relatórios dos meus clientes** da loja online"
+     },
+     {
+      "id": "possibilidade-de-emitir-cupons-de-desconto-na-mi",
+      "label": "Possibilidade de emitir **cupons de desconto** na minha loja online"
+     },
+     {
+      "id": "possibilidade-de-integrar-anuncios-da-meta-pixel",
+      "label": "Possibilidade de integrar **anúncios da Meta (pixel)** à minha loja online e aumentar as vendas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "a-integracao-com-anuncios-da-meta-pixel-nao-func",
+      "label": "A integração com **anúncios da Meta (pixel)** não funciona ou é difícil de configurar"
+     },
+     {
+      "id": "as-campanhas-por-whatsapp-sao-limitadas-ou-dific",
+      "label": "As **campanhas por WhatsApp** são limitadas ou difíceis de usar"
+     },
+     {
+      "id": "as-estatisticas-dos-meus-clientes-da-loja-online",
+      "label": "As **estatísticas dos meus clientes** da loja online não são suficientes"
+     },
+     {
+      "id": "nao-estou-satisfeito-a-com-a-emissao-de-cupons-d",
+      "label": "Não estou satisfeito(a) com a emissão de **cupons de desconto** na minha loja online"
+     },
+     {
+      "id": "nao-entendo-os-custos-cobrados-pelo-envio-de-men",
+      "label": "Não entendo os **custos cobrados** pelo envio de mensagens de WhatsApp"
+     }
+    ]
+   },
+   {
+    "id": "td_agente",
+    "label": "o agente de vendas com IA",
+    "promoter": [
+     {
+      "id": "facilidade-para-vincular-e-ou-configurar-o-agent",
+      "label": "Facilidade para **vincular** e/ou **configurar** o agente de vendas com **IA**"
+     },
+     {
+      "id": "qualidade-da-resolucao-de-duvidas-dos-clientes",
+      "label": "Qualidade da **resolução de dúvidas** dos clientes"
+     },
+     {
+      "id": "capacidade-de-automatizar-o-recebimento-de-pedid",
+      "label": "Capacidade de **automatizar o recebimento de pedidos** e convertê-los em vendas"
+     }
+    ],
+    "detractor": [
+     {
+      "id": "o-agente-de-vendas-com-ia-nao-responde-corretame",
+      "label": "O agente de vendas com **IA não responde corretamente**"
+     },
+     {
+      "id": "nunca-consegui-vincular-e-ou-configurar-o-agente",
+      "label": "Nunca consegui **vincular** e/ou **configurar** o agente de vendas com **IA**"
+     },
+     {
+      "id": "o-agente-de-vendas-com-ia-me-da-mais-trabalho-do",
+      "label": "O agente de vendas com **IA me dá mais trabalho do que antes**"
+     },
+     {
+      "id": "parece-corretamente-configurado-mas-nao-responde",
+      "label": "Parece corretamente configurado, mas **não responde às mensagens**"
+     }
+    ]
+   }
+  ]
+ },
+ "_keywords": {
+  "fudo": {
+   "atencion": [
+    "soporte",
+    "atención",
+    "atencion",
+    "asesor",
+    "ejecutivo",
+    "chat",
+    "asistente virtual",
+    "centro de ayuda",
+    "espera",
+    "respond"
+   ],
+   "salon": [
+    "mesa",
+    "salón",
+    "salon",
+    "comanda",
+    "pedidos",
+    "mostrador",
+    "app móvil",
+    "mozo"
+   ],
+   "costo": [
+    "precio",
+    "costo",
+    "caro",
+    "plan",
+    "descuento",
+    "cobran",
+    "barato"
+   ],
+   "gestion": [
+    "reporte",
+    "stock",
+    "gastos",
+    "proveedor",
+    "inventario",
+    "usuarios",
+    "permisos",
+    "gestión",
+    "gestion"
+   ],
+   "rendimiento": [
+    "lento",
+    "trab",
+    "caída",
+    "caida",
+    "error",
+    "impresora",
+    "sincroniza",
+    "seguridad",
+    "rápido",
+    "rapido",
+    "estable"
+   ],
+   "pagos_comisiones": [
+    "comisión",
+    "comision",
+    "comisiones",
+    "tasa",
+    "débito",
+    "debito",
+    "crédito",
+    "credito"
+   ],
+   "pagos_depositos": [
+    "depósito",
+    "deposito",
+    "acreditan",
+    "acreditación",
+    "acreditacion"
+   ],
+   "pagos_dispositivo": [
+    "terminal",
+    "dispositivo",
+    "posnet",
+    "batería",
+    "bateria",
+    "cobro",
+    "pantalla"
+   ],
+   "pagos_integracion": [
+    "integración",
+    "integracion",
+    "conciliación",
+    "conciliacion",
+    "cierre de caja"
+   ],
+   "td_costo": [
+    "comisión por pedido",
+    "tu delivery",
+    "tasa de servicio"
+   ],
+   "td_tienda": [
+    "tienda online",
+    "tienda",
+    "zonas de envío",
+    "horarios"
+   ],
+   "td_integracion": [
+    "menú de la tienda",
+    "menu de la tienda"
+   ],
+   "td_logistica": [
+    "repartidor",
+    "logístic",
+    "logistic",
+    "entrega",
+    "envío",
+    "envio",
+    "cadete"
+   ],
+   "td_marketing": [
+    "marketing",
+    "campaña",
+    "campana",
+    "cupones",
+    "whatsapp",
+    "meta",
+    "pixel"
+   ],
+   "td_agente": [
+    "agente",
+    "ia ",
+    " ia",
+    "inteligencia artificial",
+    "bot"
+   ],
+   "da_configuracion": [
+    "pedidosya",
+    "rappi",
+    "ifood",
+    "uber eats",
+    "apps de delivery"
+   ],
+   "da_pedidos": [
+    "pedidos de las apps",
+    "no ingresan",
+    "se duplican"
+   ],
+   "da_montos": [
+    "no coinciden",
+    "monto",
+    "liquidación",
+    "liquidacion"
+   ],
+   "da_costo": [
+    "delivery apps"
+   ]
+  },
+  "deli": {
+   "atendimento": [
+    "suporte",
+    "atendimento",
+    "gerente",
+    "chat",
+    "espera",
+    "central de ajuda",
+    "resposta"
+   ],
+   "custo": [
+    "preço",
+    "preco",
+    "custo",
+    "caro",
+    "plano",
+    "mensalidade",
+    "barato"
+   ],
+   "salao": [
+    "mesa",
+    "salão",
+    "salao",
+    "comanda",
+    "balcão",
+    "balcao",
+    "maquininha",
+    "nfce",
+    "nota fiscal"
+   ],
+   "gestao": [
+    "relatório",
+    "relatorio",
+    "estoque",
+    "despesas",
+    "fornecedor",
+    "dre",
+    "permiss",
+    "gestão",
+    "gestao"
+   ],
+   "desempenho": [
+    "lento",
+    "trava",
+    "queda",
+    "erro",
+    "impressora",
+    "sincroniz",
+    "segurança",
+    "seguranca",
+    "rápido",
+    "rapido",
+    "estável",
+    "estavel"
+   ],
+   "da_configuracao": [
+    "ifood",
+    "99food",
+    "keeta",
+    "apps de delivery",
+    "integração",
+    "integracao"
+   ],
+   "da_pedidos": [
+    "pedidos dos apps",
+    "não entram",
+    "nao entram",
+    "duplicad",
+    "comanda"
+   ],
+   "da_valores": [
+    "não batem",
+    "nao batem",
+    "repasse",
+    "valor",
+    "nota fiscal"
+   ],
+   "td_loja": [
+    "loja online",
+    "cardápio digital",
+    "cardapio digital",
+    "zonas de entrega",
+    "horários",
+    "pagamento online"
+   ],
+   "td_integracao": [
+    "cardápio do site",
+    "visibilidade"
+   ],
+   "td_logistica": [
+    "entregador",
+    "logístic",
+    "logistic",
+    "entrega",
+    "motoboy",
+    "frete"
+   ],
+   "td_marketing": [
+    "marketing",
+    "campanha",
+    "cupom",
+    "cupons",
+    "whatsapp",
+    "meta",
+    "pixel"
+   ],
+   "td_agente": [
+    "agente",
+    "ia ",
+    " ia",
+    "inteligência artificial",
+    "inteligencia artificial",
+    "robô",
+    "bot"
+   ]
+  }
+ }
+}

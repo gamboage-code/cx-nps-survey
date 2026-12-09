@@ -1,0 +1,7 @@
+[
+  { "account_id": "12345", "usa_fp": true, "usa_td": true, "usa_apps": false },
+  { "account_id": "4242", "usa_fp": false, "usa_td": true, "usa_apps": null },
+  { "account_id": "7777", "usa_fp": false, "usa_td": false, "usa_apps": false },
+  { "account_id": "300562", "usa_fp": true, "usa_td": true, "usa_apps": false },
+  { "account_id": "58817", "usa_fp": false, "usa_td": false, "usa_apps": false }
+]

@@ -1,0 +1,6 @@
+.vercel
+.env*
+node_modules
+# test responses saved locally by the dev server
+data/events.jsonl
+data/actions.jsonl

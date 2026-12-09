@@ -1,0 +1,52 @@
+// NPS Fudo y Deli: puente entre la encuesta (Vercel) y esta hoja.
+// Va dentro de la hoja (Extensiones > Apps Script) y se despliega como aplicación web.
+// Recibe un POST con JSON y una clave secreta; solo sabe hacer dos cosas: agregar filas y leer una pestaña.
+var SECRET = '__SECRET__';
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'json' }); }
+  if (!req || req.secret !== SECRET) return out({ ok: false, error: 'auth' });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (req.action === 'append') return out(append(ss, req.tab, req.rows));
+    if (req.action === 'header') return out(header(ss, req.tab, req.cols));
+    if (req.action === 'read') return out({ ok: true, values: ss.getRange(req.range).getValues() });
+    return out({ ok: false, error: 'action' });
+  } catch (err) {
+    return out({ ok: false, error: String(err && err.message || err).slice(0, 200) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Todo texto se guarda como texto (apóstrofe inicial), así un comentario que empiece con "=" nunca corre como fórmula
+// ni un ID se convierte en número. Números y booleanos conservan su tipo.
+function cell(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number' || typeof v === 'boolean') return v;
+  return "'" + String(v);
+}
+
+function append(ss, tab, rows) {
+  var sheet = ss.getSheetByName(tab);
+  if (!sheet) return { ok: false, error: 'tab' };
+  if (!rows || !rows.length) return { ok: true, added: 0 };
+  var values = rows.map(function (r) { return r.map(cell); });
+  var start = sheet.getLastRow() + 1;
+  sheet.getRange(start, 1, values.length, values[0].length).setValues(values);
+  return { ok: true, added: values.length };
+}
+
+function header(ss, tab, cols) {
+  var sheet = ss.getSheetByName(tab);
+  if (!sheet) return { ok: false, error: 'tab' };
+  sheet.getRange(1, 1, 1, cols.length).setValues([cols.map(cell)]);
+  return { ok: true };
+}
+
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

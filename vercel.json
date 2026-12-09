@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "{lib/taxonomy.json,data/accounts.json}",
+      "maxDuration": 30
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "nps-fudo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NPS survey modal for Fudo and Deli: score, comment with quality meter, inferred follow-up, review invitation.",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "init-sheet": "node scripts/init-sheet.js"
+  },
+  "dependencies": { "@vercel/functions": "^3.0.0" },
+  "engines": { "node": ">=20" }
+}
