@@ -11,6 +11,26 @@
   };
   const app = document.getElementById('app');
 
+  // ---- preview mode (only inside public/preview.html) ----
+  // ?sandbox=1 makes the server skip the sheet and answer with debug info, which is passed on to the preview panel.
+  // acct=base looks the account_id up in the real base; acct=none = unknown account; otherwise the account is simulated from fp/td/da/plan/modules.
+  const SANDBOX = q.get('sandbox') === '1' && window.parent !== window;
+  const tri = (v) => (v === 'si' ? true : v === 'no' ? false : null);
+  const sandbox = !SANDBOX ? {} : {
+    sandbox: true, preview_key: q.get('key') || '',
+    sandbox_account: q.get('acct') === 'base' ? 'base' : q.get('acct') === 'none' ? null
+      : { fp: tri(q.get('fp')), td: tri(q.get('td')), da: tri(q.get('da')), plan: q.get('plan') || '', modules: q.get('modules') || '', country: state.country },
+  };
+  const tell = (msg) => { if (SANDBOX) window.parent.postMessage({ type: 'nps-debug', ...msg }, location.origin); };
+  if (SANDBOX) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'nps-fill') return;
+    const ta = document.getElementById('ctext');
+    if (!ta) return tell({ kind: 'note', text: 'Para cargar un caso de prueba, primero elige un puntaje (paso 2).' });
+    ta.value = String(e.data.comment || '');
+    ta.dispatchEvent(new Event('input'));
+    ta.focus();
+  });
+
   const TEXT = {
     es: {
       step: (n) => `Paso ${n} de 3`,
@@ -62,7 +82,16 @@
 
   // ---- talking to the server ----
   const ident = () => ({ response_id: state.rid, brand: state.brand, account_id: state.account_id, email: state.email, rol: state.rol, country: state.country, score: state.score });
-  const post = (path, body, signal) => fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...ident(), ...body }), keepalive: true, signal });
+  const post = (path, body, signal) => {
+    const payload = { ...ident(), ...sandbox, ...body };
+    const p = fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), keepalive: true, signal });
+    if (SANDBOX) {
+      const { preview_key, ...shown } = payload; // never echo the key into the log
+      p.then((r) => r.clone().json().catch(() => ({})).then((j) => tell({ kind: 'call', path, request: shown, status: r.status, response: j })))
+        .catch((err) => tell({ kind: 'call', path, request: shown, status: 0, response: { error: String(err) } }));
+    }
+    return p;
+  };
 
   // ---- height for the Userpilot iframe ----
   function report() {
@@ -74,6 +103,7 @@
 
   // ---- step 1: score ----
   function renderScore() {
+    tell({ kind: 'screen', text: 'Paso 1 · Puntaje' });
     const b = state.cfg.name;
     show(header(1) + `<p class="sub">${T.intro(esc(b))}</p><h2 class="line" style="margin-top:6px">${esc(T.q(b))}</h2>
       <div class="pills" role="radiogroup" aria-label="${esc(T.scoreLabel)}">${Array.from({ length: 11 }, (_, i) =>
@@ -103,6 +133,7 @@
 
   function renderComment() {
     const promoter = state.score >= 9;
+    tell({ kind: 'screen', text: `Paso 2 · Comentario (puntaje ${state.score}, ${promoter ? 'promotor' : state.score >= 7 ? 'neutro' : 'detractor'})` });
     show(header(2) + `<h2 class="line">${esc(T.cTitle)}</h2>
       <div class="cbox" id="cbox"><textarea id="ctext" maxlength="2000" aria-label="${esc(T.cTitle)}" placeholder="${esc(promoter ? T.cPhP(state.cfg.name) : T.cPhN)}">${esc(state.draft)}</textarea></div>
       <div class="meter" id="meter" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -172,6 +203,7 @@
     const joined = labels.length > 1 ? labels.slice(0, -1).join(', ') + ` ${T.and} ` + labels[labels.length - 1] : labels[0];
     const title = (promoter ? (multi ? T.fqPm : T.fqP) : (multi ? T.fqNm : T.fqN))(esc(joined));
     const type = multi ? 'checkbox' : 'radio';
+    tell({ kind: 'screen', text: `Paso 3 · Repregunta: ${multi ? 'varios motivos, elección múltiple' : 'un motivo, elección única'} (${labels.join(', ')})` });
     // The server already limited the list (all options of one topic, or the 5 most likely across several). Shown in random order; "Otro aspecto" always last.
     const opts = shuffle(topics.flatMap((t) => t.options.map((o) => ({ ...o, motivo_id: t.motivo_id }))));
     show(header(3) + `<h2 class="line">${title}</h2>
@@ -204,7 +236,9 @@
     const title = promoter ? T.tyP : state.score >= 7 ? T.tyN : T.tyD;
     const text = promoter ? (reviews.length ? T.tyPtxt(b) : T.tyNtxt(b)) : state.score >= 7 ? T.tyNtxt(b) : T.tyDtxt;
     // A promoter is sent to ONE review site, chosen at random (half and half between G2 and Capterra); never both, never a choice.
-    const review = promoter && reviews.length ? reviews[Math.floor(Math.random() * reviews.length)] : null;
+    const forced = SANDBOX && reviews.find((r) => r.id === q.get('review')); // preview can pin the site to check each link
+    const review = promoter && reviews.length ? forced || reviews[Math.floor(Math.random() * reviews.length)] : null;
+    tell({ kind: 'screen', text: 'Gracias · ' + (review ? 'pedido de reseña en ' + review.label : promoter ? 'promotor sin sitio de reseña' : 'sin pedido de reseña') });
     if (review) post('event', { step: 'review_shown', review_target: review.id }).catch(() => {});
     const card = review
       ? `<div class="card"><div class="stars" aria-hidden="true">${STAR.repeat(5)}</div><p class="sub" style="font-weight:700">${esc(T.tyPtxt(b))}</p>

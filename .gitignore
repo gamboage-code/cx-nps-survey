@@ -4,3 +4,8 @@ node_modules
 # test responses saved locally by the dev server
 data/events.jsonl
 data/actions.jsonl
+.claude
+# real customer answers must never be committed or deployed
+*Submissions*.csv
+*.xlsx
+data/real/

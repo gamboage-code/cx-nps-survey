@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview · Encuesta NPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<header class="top">
+  <div><b>Preview</b> · Encuesta NPS <span class="tag">nada se guarda en la hoja</span></div>
+  <div class="top-actions">
+    <div class="seg" role="radiogroup" aria-label="Vista">
+      <label><input type="radio" name="view" value="desktop" checked><span>Escritorio</span></label>
+      <label><input type="radio" name="view" value="mobile"><span>Mobile</span></label>
+    </div>
+    <button class="btn alt" id="agent-open">🤖 Agente usuario</button>
+    <button class="btn alt" id="run-all">▶ Correr todos los casos</button>
+    <button class="btn" id="restart">↻ Reiniciar encuesta</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel" id="panel">
+    <h3>Encuesta</h3>
+    <label class="field">Marca
+      <select id="brand"><option value="fudo">Fudo (español)</option><option value="deli">Deli (portugués)</option></select>
+    </label>
+    <label class="field">País
+      <select id="country">
+        <option value="AR">Argentina</option><option value="CL">Chile</option><option value="MX">México</option>
+        <option value="CO">Colombia</option><option value="UY">Uruguay</option><option value="BR">Brasil</option>
+      </select>
+    </label>
+    <label class="field">Rol del usuario <input id="rol" value="Administrador"></label>
+    <label class="field">Sitio de reseña (promotores)
+      <select id="review"></select>
+    </label>
+
+    <h3>Cuenta</h3>
+    <div class="seg col" role="radiogroup" aria-label="Contexto de cuenta">
+      <label><input type="radio" name="acct" value="sim" checked><span>Simular productos</span></label>
+      <label><input type="radio" name="acct" value="base"><span>Buscar en la base (account_id)</span></label>
+      <label><input type="radio" name="acct" value="none"><span>Cuenta desconocida (sin contexto)</span></label>
+    </div>
+    <div id="acct-sim" class="sub-fields">
+      <div class="tri" data-k="fp"><span>Fudo Pagos</span></div>
+      <div class="tri" data-k="td"><span>Tu Delivery</span></div>
+      <div class="tri" data-k="da"><span>Delivery Apps</span></div>
+      <label class="field">Plan <input id="plan" placeholder="ej. Inicial, Avanzado, Pro"></label>
+      <label class="field">Módulos <input id="modules" placeholder="ej. Facturación, Stock"></label>
+    </div>
+    <div id="acct-base" class="sub-fields" hidden>
+      <label class="field">account_id <input id="account_id" value="12345"></label>
+      <p class="hint">Usa la pestaña Cuentas de la hoja (o <code>data/accounts.json</code> en local).</p>
+    </div>
+
+    <h3>Casos de prueba</h3>
+    <p class="hint">Elige un puntaje y después toca un caso para cargarlo en el comentario. Para probarlos todos de una, usa <b>Correr todos los casos</b>. Se editan en <code>public/preview-cases.js</code>.</p>
+    <div class="cases" id="cases"></div>
+
+    <details class="keybox">
+      <summary>Clave de preview (solo en Vercel)</summary>
+      <label class="field"><input id="key" type="password" autocomplete="off" placeholder="PREVIEW_KEY"></label>
+      <p class="hint">En local no hace falta. En Vercel, la misma clave que la variable <code>PREVIEW_KEY</code>. Se guarda solo en este navegador.</p>
+    </details>
+  </aside>
+
+  <main class="stage">
+    <div class="device" id="device">
+      <div class="modal-head"><span></span><span></span><span></span><em id="modal-title">Modal de Userpilot</em></div>
+      <iframe id="nps-frame" title="Encuesta NPS (preview)"></iframe>
+    </div>
+    <p class="hint center" id="frame-note"></p>
+  </main>
+
+  <section class="log">
+    <div class="log-head"><h3>Qué pasa por detrás</h3><button class="link" id="clear">Limpiar</button></div>
+    <div id="summary" class="summary"></div>
+    <ol id="events" class="events"></ol>
+  </section>
+</div>
+<section class="batch" id="batch" hidden>
+  <div class="batch-head">
+    <div><h2>Corrida de casos</h2><p class="hint" id="batch-sub"></p></div>
+    <div class="batch-actions">
+      <label class="chk"><input type="checkbox" id="only-fail"> Solo los que fallan</label>
+      <button class="btn ghost" id="batch-copy">Copiar resultados</button>
+      <button class="btn" id="batch-rerun">↻ Correr de nuevo</button>
+      <button class="btn ghost" id="batch-close">Cerrar</button>
+    </div>
+  </div>
+  <div id="batch-score" class="batch-score"></div>
+  <table class="results">
+    <thead><tr><th></th><th>Caso</th><th>Escenario</th><th>Esperado</th><th>Obtenido</th></tr></thead>
+    <tbody id="batch-rows"></tbody>
+  </table>
+</section>
+<section class="batch" id="agent" hidden>
+  <div class="batch-head">
+    <div><h2>Agente usuario</h2><p class="hint">Hace de cliente: elige puntaje, escribe, vuelve atrás, omite, hace doble clic, elige "Otro aspecto", abre la reseña. Revisa el flujo y la clasificación de cada respuesta. Nada se guarda en la hoja.</p></div>
+    <div class="batch-actions">
+      <button class="btn" id="agent-run">▶ Correr</button>
+      <button class="btn ghost" id="agent-stop" disabled>■ Detener</button>
+      <button class="btn ghost" id="agent-copy">Copiar resultados</button>
+      <button class="btn ghost" id="agent-close">Cerrar</button>
+    </div>
+  </div>
+  <div class="agent-src">
+    <label class="chk"><input type="radio" name="agent-src" value="edge" checked> Casos borde <span class="hint" id="edge-count"></span></label>
+    <label class="chk"><input type="radio" name="agent-src" value="real"> Comentarios reales</label>
+    <span id="real-box" class="real-box">
+      <input type="file" id="real-file" accept=".csv,.json,.tsv,.txt" multiple>
+      <span class="hint" id="real-info">Exports de Tally (CSV, uno o varios) u otro CSV/JSON. Se leen solo en este navegador: no se suben ni se guardan.</span>
+      <label class="chk"><input type="checkbox" id="real-only-text" checked> Solo con comentario</label>
+      <label class="chk">Cuántos <input type="number" id="real-n" value="100" min="1" max="2000" style="width:70px"></label>
+    </span>
+  </div>
+  <div class="live" id="live"></div>
+  <div id="agent-score" class="batch-score"></div>
+  <div class="agent-filter">
+    <label class="chk"><input type="radio" name="agent-filter" value="all" checked> Todos</label>
+    <label class="chk"><input type="radio" name="agent-filter" value="flow"> Fallos de flujo</label>
+    <label class="chk"><input type="radio" name="agent-filter" value="cls"> Fallos de clasificación</label>
+    <label class="chk"><input type="radio" name="agent-filter" value="flags"> Con flags</label>
+  </div>
+  <table class="results">
+    <thead><tr><th></th><th>Usuario</th><th>Comentario</th><th>Flujo</th><th>Clasificación</th></tr></thead>
+    <tbody id="agent-rows"></tbody>
+  </table>
+</section>
+<script src="preview-cases.js"></script>
+<script src="preview-edge.js"></script>
+<script src="preview.js"></script>
+<script src="preview-import.js"></script>
+<script src="preview-agent.js"></script>
+</body>
+</html>
