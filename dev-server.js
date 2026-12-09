@@ -27,4 +27,7 @@ http.createServer(async (req, res) => {
   if (!f.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return res.status(404).end('not found');
   res.setHeader('content-type', TYPES[path.extname(f)] || 'application/octet-stream');
   fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log('NPS dev server: http://localhost:' + PORT + '/?brand=fudo&account_id=12345  (' + (process.env.ANTHROPIC_API_KEY ? 'Claude classifier' : 'keyword classifier, no ANTHROPIC_API_KEY') + ')'));
+}).listen(PORT, () => {
+  console.log('NPS dev server: http://localhost:' + PORT + '/?brand=fudo&account_id=12345  (' + (process.env.ANTHROPIC_API_KEY ? 'Claude classifier' : 'keyword classifier, no ANTHROPIC_API_KEY') + ')');
+  console.log('Preview (nothing is saved): http://localhost:' + PORT + '/preview.html');
+});

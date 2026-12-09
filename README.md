@@ -38,6 +38,27 @@ node dev-server.js
 
 Abrir `http://localhost:3000/?brand=fudo&account_id=12345` (o `brand=deli`). Sin `ANTHROPIC_API_KEY` usa un clasificador simple por palabras, solo para desarrollo. Los eventos quedan en `data/events.jsonl`.
 
+## Preview: probar todas las opciones como un cliente
+
+`http://localhost:3000/preview.html` (o `https://nps-fudo.vercel.app/preview.html`). La encuesta real corre dentro de un marco, igual que en el modal de Userpilot, pero **nada se guarda en la hoja**.
+
+- **Panel izquierdo:** marca, país, rol, sitio de reseña (al azar o fijo, para revisar cada enlace) y la cuenta: productos simulados (Fudo Pagos, Tu Delivery, Delivery Apps, plan y módulos), un `account_id` de la base real o una cuenta desconocida. Cada cambio reinicia la encuesta.
+- **Casos de prueba:** comentarios que recorren cada rama (ambigüedad entre productos, un motivo, varios, flags de Soporte y Comercial, comentario vago, intento de inyección). Se cargan con un clic en el paso del comentario.
+- **Correr todos los casos:** manda cada caso al servidor con su propio puntaje y cuenta, de a tres a la vez, y muestra una tabla con lo esperado, lo obtenido y qué falló. Incluye un filtro "Solo los que fallan" y un botón "Copiar resultados" para pasarle el resumen a otra persona. Los casos y lo que se espera de cada uno están en `public/preview-cases.js`: para sumar uno, se copia uno existente y se cambia.
+- **🤖 Agente usuario:** maneja la encuesta real en tres marcos a la vez, como lo haría un cliente. Hay seis tipos de usuario: normal, indeciso (cambia el puntaje y vuelve atrás), pausado (escribe de a partes y dispara la precarga), "Otro aspecto", ansioso (doble clic en Enviar) y el que cambia de opción. Después de cada respuesta revisa por separado:
+  - **Flujo:** pantallas, botones habilitados o no, un solo envío del comentario, el puntaje final registrado, elección única o múltiple según la cantidad de motivos, la selección y el "Otro aspecto" registrados, la reseña solo para promotores y registrada, idioma, errores de JavaScript, que el HTML de un comentario nunca se ejecute, y la coherencia entre lo que vio el cliente y lo que dijo el servidor.
+  - **Clasificación:** contra lo esperado de cada caso.
+
+  Tiene dos fuentes:
+  - **Casos borde** (`public/preview-edge.js`): 108 casos, entre ellos ambigüedad por producto con cada combinación de cuenta, regionalismos, sarcasmo, errores de tipeo, mayúsculas, emojis, inyecciones, HTML, textos muy largos, comentarios vacíos y Deli en portugués.
+  - **Comentarios reales:** uno o varios exports de Tally del NPS (Submissions → Download CSV). El motivo y submotivo que marcó el cliente se traducen a temas (`public/preview-import.js`) y la tabla muestra si el clasificador **coincide con el cliente**. Los archivos se leen solo en el navegador: no se suben ni se guardan, y `.gitignore` y `.vercelignore` excluyen `*Submissions*.csv` y `*.xlsx`.
+
+  Para comprobar que el agente detecta fallas se rompió a propósito el registro de la repregunta: marcó las 36 respuestas que la tenían.
+- **Vista escritorio o mobile** (375 px).
+- **Panel derecho, "Qué pasa por detrás":** por qué se mostró o no la repregunta (confianza contra umbral), motivos inferidos, opciones en orden de relevancia, flags con su razón, tareas que se crearían en Acciones, el prompt y la respuesta cruda del modelo, y cada fila que se habría guardado.
+
+En local funciona siempre. En Vercel exige la variable `PREVIEW_KEY` y la misma clave en el panel ("Clave de preview"); sin ella el servidor rechaza el modo preview, así nadie de afuera puede usarlo para ver lo interno.
+
 ## Variables de entorno
 
 | Variable | Para qué |
@@ -50,6 +71,7 @@ Abrir `http://localhost:3000/?brand=fudo&account_id=12345` (o `brand=deli`). Sin
 | `SHEET_TAB` | Pestaña de eventos. Por defecto `Eventos`. |
 | `CONFIDENCE_MIN` | Confianza mínima para repreguntar. Por defecto `0.7`. |
 | `CLASSIFIER_MODEL` | Por defecto `claude-haiku-5-5`. |
+| `PREVIEW_KEY` | Habilita `preview.html` en Vercel. Sin esta variable el modo preview queda apagado en producción (en local siempre funciona). |
 
 ### Cómo llega la respuesta a la hoja
 
