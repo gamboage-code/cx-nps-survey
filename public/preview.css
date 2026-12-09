@@ -3,7 +3,8 @@
   --ok:#3d7a52; --ok-bg:#e6f3ea; --warn:#8a5d00; --warn-bg:#fff4d6; --bad:#a3271b; --bad-bg:#fde7e4; --info-bg:#ececfa;
 }
 * { box-sizing:border-box }
-html, body { margin:0; height:100%; font-family:'Barlow', system-ui, sans-serif; color:var(--second); background:var(--gris) }
+html, body { margin:0; height:100%; overflow:hidden; font-family:'Barlow', system-ui, sans-serif; color:var(--second); background:var(--gris) }
+body { display:flex; flex-direction:column }
 code { font-size:.92em; background:#0000000d; padding:1px 4px; border-radius:4px }
 h3 { margin:18px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--nota) }
 h3:first-child { margin-top:0 }
@@ -27,7 +28,9 @@ h3:first-child { margin-top:0 }
 .seg.col { flex-direction:column; align-items:stretch }
 .panel .seg input:checked + span { background:var(--second); color:#fff }
 
-.layout { display:grid; grid-template-columns:290px minmax(380px, 1fr) minmax(340px, 440px); gap:14px; padding:14px; height:calc(100% - 52px) }
+.layout { display:grid; grid-template-columns:290px minmax(380px, 1fr) minmax(340px, 440px); gap:14px; padding:14px; flex:1; min-height:0; overflow:auto }
+/* Narrow windows: the log goes under the survey instead of squeezing it. */
+@media (max-width:1150px) { .layout { grid-template-columns:270px minmax(0, 1fr); grid-template-rows:calc(100vh - 110px) auto } .log { grid-column:1 / -1; min-height:420px } }
 .panel, .log { background:#fff; border-radius:12px; padding:16px; overflow:auto }
 .field { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600; margin-bottom:10px }
 .field input, .field select { font:400 15px 'Barlow', sans-serif; padding:7px 9px; border:1.5px solid var(--borde); border-radius:7px; color:var(--second); background:#fff }
@@ -84,16 +87,17 @@ h3:first-child { margin-top:0 }
 .chip.yes { background:var(--ok-bg); color:var(--ok) }
 .card ul { margin:4px 0 0; padding-left:18px; font-size:13px }
 
-@media (max-width:1100px) {
-  .layout { grid-template-columns:1fr; height:auto }
-  .panel, .log { max-height:none }
+/* Very narrow: one column, scrolling inside the layout (the page itself never scrolls). */
+@media (max-width:760px) {
+  .layout { grid-template-columns:minmax(0, 1fr); grid-template-rows:none }
+  .stage { min-height:640px }
 }
 
 /* batch run */
 .btn.alt { background:#fff; color:var(--second) }
 .btn.ghost { background:transparent; color:var(--second); border:1.5px solid var(--borde) }
 .btn:disabled { opacity:.5; cursor:wait }
-.batch { position:fixed; inset:52px 0 0; background:var(--gris); overflow:auto; padding:18px 22px 40px; z-index:5 }
+.batch { position:fixed; inset:0; background:var(--gris); overflow:auto; padding:18px 22px 40px; z-index:50 }
 .batch-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap }
 .batch-head h2 { margin:0; font-size:22px }
 .batch-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
