@@ -311,6 +311,16 @@
       lines.push('    obtuvo: ' + gotLine(r) + (r.c.declared ? ` · cliente marcó: ${r.c.declared.label}` : ''));
       [...r.flowFails.map((t) => 'flujo: ' + t), ...r.clsFails.map((t) => 'clasificación: ' + t)].forEach((t) => lines.push('    ✗ ' + t));
     }
+    // Real comments the classifier left without a topic although the customer declared one. Not a failure by themselves (a vague
+    // comment should get no topic), but they count against the agreement figure, so they are listed apart to be reviewed.
+    const none = results.filter((r) => r.verdict === 'sin motivo' && !r.flowFails.length && !r.clsFails.length);
+    if (none.length) {
+      lines.push('', `— Sin motivo (${none.length}): el clasificador no infirió tema y el cliente sí marcó uno —`);
+      for (const r of none) {
+        lines.push(`· ${r.c.brand} ${r.c.score} · ${r.c.tag}: "${(r.c.text || '').slice(0, 140)}"`);
+        lines.push(`    conf. ${Math.round(r.d.confidence * 100)}% · cliente marcó: ${r.c.declared.label}`);
+      }
+    }
     navigator.clipboard.writeText(lines.join('\n')).then(() => { $('agent-copy').textContent = 'Copiado ✓'; setTimeout(() => { $('agent-copy').textContent = 'Copiar resultados'; }, 1500); });
   }
 
