@@ -221,6 +221,10 @@
      {
       "id": "la-estabilidad-del-sistema-sin-caidas",
       "label": "La **estabilidad** del sistema, sin caídas"
+     },
+     {
+      "id": "el-sistema-es-facil-de-usar-y-de-aprender",
+      "label": "El sistema es **fácil de usar** y de aprender"
      }
     ],
     "detractor": [
@@ -251,6 +255,10 @@
      {
       "id": "la-informacion-no-se-actualiza-entre-mi-computad",
       "label": "La información **no se actualiza** entre mi computadora y tablets/móviles"
+     },
+     {
+      "id": "es-dificil-de-aprender-o-poco-intuitivo",
+      "label": "Es **difícil de aprender** o poco intuitivo"
      }
     ]
    },
@@ -1100,6 +1108,10 @@
      {
       "id": "a-estabilidade-do-sistema-quedas-ou-travamentos",
       "label": "A **estabilidade** do sistema (quedas ou travamentos)"
+     },
+     {
+      "id": "o-sistema-e-facil-de-usar-e-de-aprender",
+      "label": "O sistema é **fácil de usar** e de aprender"
      }
     ],
     "detractor": [
@@ -1130,6 +1142,10 @@
      {
       "id": "a-estabilidade-do-sistema-quedas-ou-travamentos",
       "label": "A **estabilidade** do sistema (quedas ou travamentos)"
+     },
+     {
+      "id": "e-dificil-de-aprender-ou-pouco-intuitivo",
+      "label": "É **difícil de aprender** ou pouco intuitivo"
      }
     ]
    },
@@ -1530,7 +1546,14 @@
     "seguridad",
     "rápido",
     "rapido",
-    "estable"
+    "estable",
+    "fácil de usar",
+    "facil de usar",
+    "intuitiv",
+    "sencill",
+    "amigable",
+    "difícil de aprender",
+    "dificil de aprender"
    ],
    "pagos_comisiones": [
     "comisión",
@@ -1680,7 +1703,13 @@
     "rápido",
     "rapido",
     "estável",
-    "estavel"
+    "estavel",
+    "fácil de usar",
+    "facil de usar",
+    "intuitiv",
+    "simples de usar",
+    "difícil de aprender",
+    "dificil de aprender"
    ],
    "da_configuracao": [
     "ifood",
