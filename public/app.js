@@ -157,7 +157,7 @@
     let timer = null;
     const prefetch = () => {
       const c = ta.value.trim();
-      if (c === state.preview || c.split(/s+/).length < 3 || state.previews >= 3) return;
+      if (c === state.preview || c.split(/\s+/).length < 3 || state.previews >= 3) return;
       state.preview = c; state.previews++;
       post('classify', { comment: c, preview: true }).catch(() => {});
     };
