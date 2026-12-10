@@ -140,7 +140,18 @@
       ctx.sawFollowup = shownUi;
 
       // step 3
-      if (shownUi) {
+      if (shownUi && q('#other.idea')) {
+        // Open question about a function the customer misses: type an idea and continue.
+        const go = q('#go'), box = q('#other');
+        if (!go.disabled) flow.push('"Continuar" habilitado sin escribir la idea');
+        ctx.otherText = 'Prueba del agente: poder exportar los reportes a Excel';
+        box.value = ctx.otherText; box.dispatchEvent(new Event('input', { bubbles: true }));
+        ctx.picked = ['idea'];
+        await sleep(30);
+        if (go.disabled) flow.push('"Continuar" sigue deshabilitado después de escribir la idea');
+        go.click();
+        await waitFor(() => q('svg.check'), 4000, 'no llegó al cierre después de la repregunta');
+      } else if (shownUi) {
         const inputs = qa('input[name=sub]');
         const go = q('#go');
         if (!go.disabled) flow.push('"Continuar" habilitado sin elegir nada');
@@ -214,7 +225,7 @@
         const n = fu.topics.reduce((a, t) => a + t.options.length, 0);
         if (fu.topics.length > 1 && n > 5) flow.push(`varios motivos con ${n} opciones (máximo 5)`);
         const want = fu.topics.length > 1 ? 'checkbox' : 'radio';
-        if (ctx.inputType && ctx.inputType !== want) flow.push(`con ${fu.topics.length} motivo(s) usó ${ctx.inputType === 'radio' ? 'elección única' : 'elección múltiple'}`);
+        if (fu.kind !== 'feature' && ctx.inputType && ctx.inputType !== want) flow.push(`con ${fu.topics.length} motivo(s) usó ${ctx.inputType === 'radio' ? 'elección única' : 'elección múltiple'}`);
       }
     }
     if (ctx.sawFollowup) {
@@ -238,8 +249,10 @@
     if (d && !d.empty) {
       cls = P.check(c.expect || {}, d);
       if (c.real && c.declared && c.declared.topics) {
-        const hit = d.motivos.some((m) => c.declared.topics.includes(m.id));
-        verdict = hit ? 'coincide' : d.motivos.length ? 'no coincide' : 'sin motivo';
+        // Everything the comment is about (what they value and what they dislike), not only what the follow-up asked.
+        const found = [...new Set([...(d.positives || []), ...(d.negatives || []), ...d.motivos.map((m) => m.id)])];
+        const hit = found.some((id) => c.declared.topics.includes(id));
+        verdict = hit ? 'coincide' : found.length ? 'no coincide' : 'sin motivo';
       }
     }
     return { ...r, flowFails: flow, clsFails: cls, d, fu, verdict };
@@ -280,7 +293,9 @@
     if (!r.d) return '—';
     if (r.d.empty) return 'sin comentario';
     const f = r.d.flags || {};
-    return [r.d.motivos.length ? r.d.motivos.map((m) => m.id).join(', ') : 'sin motivo', `conf. ${Math.round(r.d.confidence * 100)}%`, r.d.followup_shown ? 'repregunta' : 'sin repregunta',
+    const pn = (r.d.positives || []).map((id) => '+' + id).concat((r.d.negatives || []).map((id) => '−' + id));
+    return [pn.length ? pn.join(', ') + (r.d.ask && r.d.ask !== 'none' ? ` · pregunta ${r.d.ask === 'feature' ? 'idea' : r.d.ask === 'positive' ? 'lo positivo' : 'lo negativo'}` : '')
+      : r.d.motivos.length ? r.d.motivos.map((m) => m.id).join(', ') : 'sin motivo', `conf. ${Math.round(r.d.confidence * 100)}%`, r.d.followup_shown ? 'repregunta' : 'sin repregunta',
       f.needs_support ? 'soporte' : '', f.needs_commercial ? 'comercial ' + (COMM[f.commercial_type] || f.commercial_type) : ''].filter(Boolean).join(' · ');
   };
 

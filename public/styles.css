@@ -90,6 +90,7 @@ h2, p { margin:0 }
 .other-text { display:none; width:100%; margin-top:8px; border:2px solid var(--borde); border-radius:10px; padding:10px 12px; font:400 16px 'Barlow', sans-serif; color:var(--second); resize:vertical; min-height:70px }
 .opt:has(input:checked) + .other-text { display:block }
 .other-text:focus { outline:3px solid color-mix(in srgb, var(--accent) 30%, transparent); border-color:var(--accent) }
+.other-text.idea { display:block; min-height:110px; margin-top:0 }
 
 /* thanks */
 .check { width:64px; height:64px; margin-bottom:14px; overflow:visible }

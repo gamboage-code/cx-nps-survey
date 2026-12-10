@@ -56,6 +56,8 @@
       fqPm: (l) => `Mencionaste <b>${l}</b>. ¿Qué es lo que más valoras? Puedes elegir más de una opción.`, fqNm: (l) => `Mencionaste <b>${l}</b>. ¿Qué aspectos podemos mejorar? Puedes elegir más de una opción.`,
       and: 'y',
       other: 'Otro aspecto:', otherPh: 'Cuéntanos cuál', cont: 'Continuar',
+      // A function the system does not have: one open question instead of options.
+      fqF: (b) => `Mencionaste algo que te gustaría que <b>${b}</b> tenga. ¿Qué necesitas y cómo te lo imaginas?`, ideaPh: 'Cuéntanos tu idea',
       tyP: '¡Gracias por recomendarnos!', tyPtxt: (b) => `Saber que ${b} te está funcionando bien es lo que más nos motiva a seguir mejorando. ¿Nos ayudas con una reseña? Te toma un minuto y ayuda a que más restaurantes nos conozcan.`,
       review: (l) => `Dejar reseña en ${l}`,
       tyN: '¡Gracias por tu respuesta!', tyNtxt: (b) => `Tu feedback nos ayuda a seguir mejorando ${b}.`,
@@ -75,6 +77,7 @@
       fqPm: (l) => `Você mencionou <b>${l}</b>. O que você mais valoriza? Você pode escolher mais de uma opção.`, fqNm: (l) => `Você mencionou <b>${l}</b>. Quais aspectos podemos melhorar? Você pode escolher mais de uma opção.`,
       and: 'e',
       other: 'Outro aspecto:', otherPh: 'Conte-nos qual', cont: 'Continuar',
+      fqF: (b) => `Você mencionou algo que gostaria que o <b>${b}</b> tivesse. Do que você precisa e como imagina isso?`, ideaPh: 'Conte-nos sua ideia',
       tyP: 'Muito obrigado 🙏', tyPtxt: (b) => `Saber que o ${b} está funcionando bem para você é o que mais nos motiva a continuar melhorando. Pode nos ajudar com uma avaliação? Leva só um minuto e ajuda mais restaurantes a nos conhecerem.`,
       review: (l) => `Deixar avaliação no ${l}`,
       tyN: 'Muito obrigado 🙏', tyNtxt: (b) => `Suas respostas nos ajudam a continuar melhorando o ${b} para seu negócio e sua equipe.`,
@@ -202,7 +205,9 @@
     return a;
   };
   // ---- step 3 (only when it applies): ONE follow-up, always about sub-aspects of the inferred topic(s) ----
-  function renderFollowup(f) { renderSubs(f.tone, f.topics.map((t) => ({ motivo_id: t.motivo_id, label: t.motivo_label, options: t.options })), f.topics.map((t) => t.motivo_id).join('|')); }
+  function renderFollowup(f) {
+    if (f.kind === 'feature') return renderIdea(f.topics[0]);
+    renderSubs(f.tone, f.topics.map((t) => ({ motivo_id: t.motivo_id, label: t.motivo_label, options: t.options })), f.topics.map((t) => t.motivo_id).join('|')); }
 
   // One topic: the customer picks the MAIN aspect (one answer). Options of several topics: one mixed list where more than one can be ticked.
   // `allIds` is every topic the customer is being asked about.
@@ -233,6 +238,21 @@
       const selections = chosen().map((r) => ({ motivo_id: r.dataset.m, submotivo_id: r.value }));
       const hasOther = selections.some((s) => s.submotivo_id === 'otro');
       post('event', { step: 'followup', motivo_id: allIds, confirmed: true, selections, other_text: hasOther ? other.value : '' }).catch(() => {});
+      renderThanks();
+    });
+  }
+
+  // A function the customer misses: what they need and how they imagine it (like the old "sugerencias" field).
+  function renderIdea(topic) {
+    tell({ kind: 'screen', text: `Paso 3 · Repregunta abierta: función que falta (${topic.motivo_label})` });
+    show(header(3) + `<h2 class="line">${T.fqF(esc(state.cfg.name))}</h2>
+      <div class="opts"><textarea class="other-text idea" id="other" maxlength="500" placeholder="${esc(T.ideaPh)}" aria-label="${esc(T.ideaPh)}"></textarea></div>
+      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button></div>`);
+    const go = document.getElementById('go'), box = document.getElementById('other');
+    box.focus();
+    box.addEventListener('input', () => { go.disabled = !box.value.trim(); });
+    go.addEventListener('click', () => {
+      post('event', { step: 'followup', motivo_id: topic.motivo_id, confirmed: true, selections: [{ motivo_id: topic.motivo_id, submotivo_id: 'idea' }], other_text: box.value }).catch(() => {});
       renderThanks();
     });
   }
