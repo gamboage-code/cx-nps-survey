@@ -8,7 +8,7 @@
 
   // Test cases (scenario + expected result) live in preview-cases.js so they can be edited without touching this file.
   const CASES = window.NPS_CASES || { fudo: [], deli: [] };
-  const REVIEWS = { fudo: [['', 'Al azar (como en producción)'], ['g2', 'G2'], ['capterra', 'Capterra']], deli: [['', 'Al azar (como en producción)'], ['google', 'Google']] };
+  const REVIEWS = { fudo: [['', 'Al azar (como en producción)'], ['g2', 'G2']], deli: [['', 'Al azar (como en producción)'], ['google', 'Google']] };
 
   // ---- settings ----
   const defaults = { brand: 'fudo', country: 'AR', rol: 'Administrador', review: '', acct: 'sim', fp: 'si', td: 'si', da: 'no', plan: '', modules: '', account_id: '12345', view: 'desktop' };

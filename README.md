@@ -13,7 +13,7 @@ Se usa por primera vez en la primera semana de enero de 2027 (mide 26Q4), con un
    - **Varios temas:** los **5 submotivos más probables entre todos**, mezclados, con casillas para elegir más de uno.
    - Siempre "Otro aspecto:" al final, con texto obligatorio si se elige.
    - Con baja confianza no se muestra nada y se pasa al cierre.
-4. **Gracias.** Los promotores (9 y 10) reciben **un solo** enlace de reseña elegido al azar: Fudo = G2 o Capterra (50/50); Deli = Google (todavía no existen fichas en G2 ni Capterra).
+4. **Gracias.** Los promotores (9 y 10) reciben **un solo** enlace de reseña: Fudo = G2; Deli = Google (todavía no existe ficha de Deli en G2). Si se cargan varios sitios en `reviews`, se elige uno al azar.
 
 Mientras la persona escribe y hace una pausa de 1,2 s, la página manda el comentario a clasificar **sin guardarlo** (`preview`, máximo 3 veces por visita y con 3 palabras o más). El servidor guarda ese resultado 3 minutos, así que al apretar "Enviar" la repregunta aparece en ~0,4 s en vez de ~1,1 s. Si no hay resultado listo, simplemente tarda lo de siempre.
 
@@ -164,4 +164,4 @@ Un solo flow sirve para **Fudo y Deli**: sin `brand` en el `src` (o con `brand=a
 - **Limpiar las filas de prueba** de Eventos, Acciones y Cuentas (respuestas con `timing-*`, `len-*`, `post-*`, `warm-check-*`, `limit*-test-*`, `accion-test-*` y las de las pruebas del equipo).
 - **Flow de Deli** y prueba completa en portugués; despublicar o cambiar la frecuencia del flow de pruebas (hoy "cada vez", solo para pruebas).
 - **Apps Script** desplegado por una cuenta estable.
-- Deli: fichas en G2 y Capterra (hoy no existen; cuando existan, cambiar `reviews` de `deli` en `lib/config.js`). Fudo usa una URL de Capterra única (`lang=es`); si se quiere una por país, se agrega ahí.
+- Deli: ficha en G2 (hoy no existe; cuando exista, cambiar `reviews` de `deli` en `lib/config.js`).

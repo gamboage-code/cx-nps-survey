@@ -244,7 +244,7 @@
     const promoter = state.score >= 9;
     const title = promoter ? T.tyP : state.score >= 7 ? T.tyN : T.tyD;
     const text = promoter ? (reviews.length ? T.tyPtxt(b) : T.tyNtxt(b)) : state.score >= 7 ? T.tyNtxt(b) : T.tyDtxt;
-    // A promoter is sent to ONE review site, chosen at random (half and half between G2 and Capterra); never both, never a choice.
+    // A promoter is sent to ONE review site, chosen at random when the brand lists several (today Fudo = G2, Deli = Google); never both, never a choice.
     const forced = SANDBOX && reviews.find((r) => r.id === q.get('review')); // preview can pin the site to check each link
     const review = promoter && reviews.length ? forced || reviews[Math.floor(Math.random() * reviews.length)] : null;
     tell({ kind: 'screen', text: 'Gracias · ' + (review ? 'pedido de reseña en ' + review.label : promoter ? 'promotor sin sitio de reseña' : 'sin pedido de reseña') });
