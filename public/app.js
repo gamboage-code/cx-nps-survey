@@ -3,9 +3,18 @@
   const q = new URLSearchParams(location.search);
   // Values that Userpilot fills in. An unresolved placeholder such as "{email}" arrives literally: treat it as empty.
   const param = (k, max) => { const v = (q.get(k) || '').trim().slice(0, max); return v.startsWith('{') ? '' : v; };
+  // Brand: ?brand=fudo or ?brand=deli wins. Otherwise (missing or "auto") it comes from the page the survey is embedded in:
+  // Deli runs on app.deli.com.br, Fudo on app-v2.fu.do. ancestorOrigins lists every page above this frame (Chrome, Safari);
+  // the referrer is the fallback (Firefox). Anything unknown is Fudo.
+  const brandFromHost = () => {
+    const hosts = [...(location.ancestorOrigins || [])];
+    try { if (document.referrer) hosts.push(new URL(document.referrer).origin); } catch { /* no usable referrer */ }
+    return hosts.some((h) => /(^|\.|\/\/)deli\.com\.br(:\d+)?$/i.test(h)) ? 'deli' : 'fudo';
+  };
+  const asked = (q.get('brand') || '').trim().toLowerCase();
   const state = {
     rid: (crypto.randomUUID && crypto.randomUUID()) || 'r-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10),
-    brand: q.get('brand') === 'deli' ? 'deli' : 'fudo',
+    brand: asked === 'deli' || asked === 'fudo' ? asked : brandFromHost(),
     account_id: param('account_id', 64), email: param('email', 120), rol: param('rol', 40), country: param('country', 2),
     score: null, scoreSent: null, comment: '', draft: '', cfg: null, preview: '', previews: 0,
   };

@@ -135,7 +135,7 @@ El flow se arma con el builder (hace falta la extensión de Chrome). En la secci
 ```html
 <div class="modal-body nps-wrap">
   <iframe id="nps-frame" title="NPS"
-    src="https://nps-fudo.vercel.app/?brand=fudo&account_id={__company__id}&email={email}&rol={role}"
+    src="https://nps-fudo.vercel.app/?account_id={__company__id}&email={email}&rol={role}"
     width="100%" height="320" frameborder="0"></iframe>
 </div>
 ```
@@ -146,7 +146,7 @@ Pestaña **JS** (con las etiquetas `<script>`, y sin `&&`: el editor lo escapa),
 <script>window.addEventListener('message', function (e) { var f = document.getElementById('nps-frame'); if (!f) return; if (e.source !== f.contentWindow) return; if (!e.data || e.data.type !== 'nps-height') return; f.style.height = e.data.height + 'px'; });</script>
 ```
 
-Para **Deli** va otro flow con `brand=deli` en el `src` (todavía no existe; se arma duplicando el de Fudo después de la prueba del equipo).
+Un solo flow sirve para **Fudo y Deli**: sin `brand` en el `src` (o con `brand=auto`), la encuesta mira en qué página está metida. Si es `app.deli.com.br` sale Deli en portugués; si no, Fudo en español. Con `brand=fudo` o `brand=deli` en el `src` se fuerza una marca.
 
 - La audiencia se arma con la regla de ID de usuario / cuenta de la muestra. Un flow en borrador no se muestra.
 - Para probar sin esperar el disparo se usa el enlace permanente `https://app-v2.fu.do/app/?userpilot=<base64 de "experience:<token>">`. Si no aparece, puede ser el límite de frecuencia (*throttling*) de Userpilot.
