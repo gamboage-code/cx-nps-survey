@@ -289,17 +289,18 @@
     const flowOk = results.filter((r) => !r.flowFails.length).length;
     const withExp = results.filter((r) => !r.c.real && r.d && !r.d.empty && Object.keys(r.c.expect || {}).length);
     const clsOk = withExp.filter((r) => !r.clsFails.length).length;
-    const judged = results.filter((r) => r.verdict === 'coincide' || r.verdict === 'no coincide' || r.verdict === 'sin motivo');
+    const vcount = (v) => results.filter((r) => r.verdict === v).length;
+    const yes = vcount('coincide'), no = vcount('no coincide'), none = vcount('sin motivo');
     const commented = results.filter((r) => r.d && !r.d.empty);
     const shown = commented.filter((r) => r.d.followup_shown).length;
     const sup = results.filter((r) => r.d && r.d.flags && r.d.flags.needs_support).length;
     const com = results.filter((r) => r.d && r.d.flags && r.d.flags.needs_commercial).length;
-    const classifier = (results.find((r) => r.d && r.d.classifier) || {}).d?.classifier || '';
+    const classifier = (results.find((r) => r.d && r.d.classifier && r.d.classifier !== 'sin-contenido') || {}).d?.classifier || '';
     const avg = done ? Math.round(results.reduce((a, r) => a + r.ms, 0) / done) : 0;
     $('agent-score').innerHTML = !total ? '' : `
       <span class="big ${flowOk === done ? 'ok' : 'bad'}">Flujo ${flowOk}/${done}</span>
       ${withExp.length ? `<span class="big ${clsOk === withExp.length ? 'ok' : 'bad'}">Clasificación ${clsOk}/${withExp.length}</span>` : ''}
-      ${judged.length ? `<span class="big ${'mid'}">Coincide con el cliente ${judged.filter((r) => r.verdict === 'coincide').length}/${judged.length}</span>` : ''}
+      ${yes + no + none ? `<span class="big mid">Coincide con el cliente ${yes}/${yes + no}</span><span class="hint">de los que tienen motivo inferido · ${no} no coinciden · ${none} sin motivo (aparte)</span>` : ''}
       <span class="hint">${done < total ? (document.hidden ? `en pausa (pestaña oculta)… ${done} de ${total}` : `corriendo… ${done} de ${total}`) : `${done} respuestas`}${pauses ? ` · se pausó ${pauses} ${pauses === 1 ? 'vez' : 'veces'} por pestaña oculta` : ''} · repregunta en ${commented.length ? Math.round((100 * shown) / commented.length) : 0}% de los comentarios · soporte ${sup} · comercial ${com} · ${avg} ms por respuesta</span>
       ${classifier === 'keywords-dev' ? '<span class="warnbox">Clasificador por palabras clave (no hay ANTHROPIC_API_KEY): el flujo se prueba igual, pero la clasificación no dice nada de Claude.</span>' : classifier ? `<span class="hint">Clasificador: <code>${esc(classifier)}</code></span>` : ''}`;
     const filter = document.querySelector('input[name=agent-filter]:checked').value;
@@ -323,7 +324,7 @@
 
   function copy() {
     const flowOk = results.filter((r) => !r.flowFails.length).length;
-    const lines = [`Agente usuario NPS · ${new Date().toLocaleString('es-AR')} · ${results.length} respuestas · flujo ${flowOk}/${results.length} OK${pauses ? ` · se pausó ${pauses} ${pauses === 1 ? 'vez' : 'veces'} por pestaña oculta` : ''}`];
+    const lines = [`Agente usuario NPS · ${new Date().toLocaleString('es-AR')} · ${results.length} respuestas · flujo ${flowOk}/${results.length} OK${(() => { const v = (x) => results.filter((r) => r.verdict === x).length; const y = v('coincide'), n = v('no coincide'), z = v('sin motivo'); return y + n + z ? ` · coincide con el cliente ${y}/${y + n} (${z} sin motivo aparte)` : ''; })()}${pauses ? ` · se pausó ${pauses} ${pauses === 1 ? 'vez' : 'veces'} por pestaña oculta` : ''}`];
     for (const r of results) {
       const bad = r.flowFails.length || r.clsFails.length || r.verdict === 'no coincide';
       if (!bad) continue;
