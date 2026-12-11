@@ -8,7 +8,7 @@
 
   // Test cases (scenario + expected result) live in preview-cases.js so they can be edited without touching this file.
   const CASES = window.NPS_CASES || { fudo: [], deli: [] };
-  const REVIEWS = { fudo: [['', 'Al azar (como en producción)'], ['g2', 'G2'], ['capterra', 'Capterra']], deli: [['', 'Al azar (como en producción)'], ['google', 'Google']] };
+  const REVIEWS = { fudo: [['', 'Al azar (como en producción)'], ['g2', 'G2']], deli: [['', 'Al azar (como en producción)'], ['google', 'Google']] };
 
   // ---- settings ----
   const defaults = { brand: 'fudo', country: 'AR', rol: 'Administrador', review: '', acct: 'sim', fp: 'si', td: 'si', da: 'no', plan: '', modules: '', account_id: '12345', view: 'desktop' };
@@ -84,7 +84,9 @@
       <div class="conf" title="Confianza ${pct}%, umbral ${thr}%"><i style="width:${pct}%"></i><u style="left:${thr}%"></u></div>
       <dl class="kv">
         <dt>Motivos</dt><dd>${d.motivos.length ? `<div class="chips">${d.motivos.map((m) => `<span class="chip">${esc(m.label)} <code>${esc(m.id)}</code></span>`).join('')}</div>` : '—'}</dd>
-        <dt>Tono</dt><dd>${d.tone === 'promoter' ? 'promotor (lista de lo que valora)' : 'neutro o detractor (lista de problemas)'}</dd>
+        <dt>Positivo</dt><dd>${(d.positives || []).length ? d.positives.map((id) => `<code>${esc(id)}</code>`).join(' ') : '—'}</dd>
+        <dt>Negativo</dt><dd>${(d.negatives || []).length ? d.negatives.map((id) => `<code>${esc(id)}</code>`).join(' ') : '—'}${d.missing_feature ? ' · pide una función que no existe' : ''}</dd>
+        <dt>Repregunta</dt><dd>${({ negative: 'sobre lo negativo (lista de problemas)', positive: 'sobre lo positivo (lista de lo que valora)', feature: 'abierta: qué necesita y cómo se lo imagina', none: 'ninguna' })[d.ask] || '—'}</dd>
         <dt>Cuenta</dt><dd>${esc(d.account_source)}${a ? ` · FP ${yn(a.fp)} · TD ${yn(a.td)} · Apps ${yn(a.da)}${a.plan ? ' · plan ' + esc(a.plan) : ''}${a.country ? ' · ' + esc(a.country) : ''}` : ''}</dd>
         <dt>País</dt><dd>${esc(d.country || '—')}</dd>
         <dt>Flags</dt><dd><div class="chips">
