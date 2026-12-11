@@ -9,6 +9,7 @@ html, body { margin:0; overflow-x:hidden; background:transparent; color:var(--se
 #app { max-width:640px; margin:0 auto; padding:22px 24px 26px }
 h2, p { margin:0 }
 .line { font-size:24px; line-height:1.2; font-weight:700 }
+.line small { display:block; margin-top:6px; font-size:15px; font-weight:400; opacity:.7 }
 .sub { font-size:17px; line-height:1.4 }
 .hint { font-size:15px; color:var(--nota) }
 .stack { display:flex; flex-direction:column; gap:10px }
