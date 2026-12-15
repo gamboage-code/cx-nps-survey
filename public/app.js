@@ -52,12 +52,12 @@
       words: (n) => (n === 1 ? '1 palabra' : `${n} palabras`), send: 'Enviar', skip: 'Omitir',
       loading: 'Un momento…',
       // One topic -> pick the main aspect (the customer's bottleneck). Several topics -> a mixed list where more than one can be picked.
-      fqP: (l) => `Sobre <b>${l}</b>, ¿qué es lo que más valoras?`, fqN: (l) => `Sobre <b>${l}</b>, ¿a qué te referías?`,
-      fqPm: () => `¿Qué es lo que más valoras?<small>Elige una o más opciones.</small>`, fqNm: () => `¿A qué te referías?<small>Elige una o más opciones.</small>`,
+      fqP: (l) => `Sobre <b>${l}</b>, ¿qué es lo que más valoras?`, fqN: (l) => `Sobre <b>${l}</b>, ¿qué es lo principal a mejorar?`,
+      fqPm: () => `¿Qué es lo que más valoras?<small>Elige una o más opciones.</small>`, fqNm: () => `¿Qué deberíamos mejorar?<small>Elige una o más opciones.</small>`,
       and: 'y',
       other: 'Otro aspecto:', otherPh: 'Cuéntanos cuál', cont: 'Continuar',
       // A function the system does not have: one open question instead of options.
-      fqF: (b) => `¿Qué te gustaría que <b>${b}</b> tenga, y cómo te lo imaginas?`, ideaPh: 'Cuéntanos tu idea',
+      fqLead: 'Para entenderte mejor:', fqF: (b) => `¿Qué te gustaría que <b>${b}</b> tenga, y cómo te lo imaginas?`, ideaPh: 'Cuéntanos tu idea',
       tyP: '¡Gracias por recomendarnos!', tyPtxt: (b) => `Saber que ${b} te está funcionando bien es lo que más nos motiva a seguir mejorando. ¿Nos ayudas con una reseña? Te toma un minuto y ayuda a que más restaurantes nos conozcan.`,
       review: (l) => `Dejar reseña en ${l}`,
       tyN: '¡Gracias por tu respuesta!', tyNtxt: (b) => `Tu feedback nos ayuda a seguir mejorando ${b}.`,
@@ -73,11 +73,11 @@
       meter: ['Escreva seu comentário', 'Conte um pouco mais', 'Bom: acrescente algum detalhe', 'Excelente: obrigado pelo detalhe'],
       words: (n) => (n === 1 ? '1 palavra' : `${n} palavras`), send: 'Enviar', skip: 'Pular',
       loading: 'Só um instante…',
-      fqP: (l) => `Sobre <b>${l}</b>, o que você mais valoriza?`, fqN: (l) => `Sobre <b>${l}</b>, a que você se referia?`,
-      fqPm: () => `O que você mais valoriza?<small>Escolha uma ou mais opções.</small>`, fqNm: () => `A que você se referia?<small>Escolha uma ou mais opções.</small>`,
+      fqP: (l) => `Sobre <b>${l}</b>, o que você mais valoriza?`, fqN: (l) => `Sobre <b>${l}</b>, o que é o principal a melhorar?`,
+      fqPm: () => `O que você mais valoriza?<small>Escolha uma ou mais opções.</small>`, fqNm: () => `O que deveríamos melhorar?<small>Escolha uma ou mais opções.</small>`,
       and: 'e',
       other: 'Outro aspecto:', otherPh: 'Conte-nos qual', cont: 'Continuar',
-      fqF: (b) => `O que você gostaria que o <b>${b}</b> tivesse, e como imagina isso?`, ideaPh: 'Conte-nos sua ideia',
+      fqLead: 'Para entender melhor:', fqF: (b) => `O que você gostaria que o <b>${b}</b> tivesse, e como imagina isso?`, ideaPh: 'Conte-nos sua ideia',
       tyP: 'Muito obrigado 🙏', tyPtxt: (b) => `Saber que o ${b} está funcionando bem para você é o que mais nos motiva a continuar melhorando. Pode nos ajudar com uma avaliação? Leva só um minuto e ajuda mais restaurantes a nos conhecerem.`,
       review: (l) => `Deixar avaliação no ${l}`,
       tyN: 'Muito obrigado 🙏', tyNtxt: (b) => `Suas respostas nos ajudam a continuar melhorando o ${b} para seu negócio e sua equipe.`,
@@ -220,7 +220,7 @@
     tell({ kind: 'screen', text: `Paso 3 · Repregunta: ${multi ? 'varios motivos, elección múltiple' : 'un motivo, elección única'} (${labels.join(', ')})` });
     // The server already limited the list (all options of one topic, or the 5 most likely across several). Shown in random order; "Otro aspecto" always last.
     const opts = shuffle(topics.flatMap((t) => t.options.map((o) => ({ ...o, motivo_id: t.motivo_id }))));
-    show(header(3) + `<h2 class="line">${title}</h2>
+    show(header(3) + `<p class="lead">${T.fqLead}</p><h2 class="line">${title}</h2>
       <div class="opts"${multi ? '' : ' role="radiogroup"'}>${opts.map((o) => `<label class="opt"><input type="${type}" name="sub" value="${esc(o.id)}" data-m="${esc(o.motivo_id)}"><span>${bold(o.label)}</span></label>`).join('')}
         <label class="opt"><input type="${type}" name="sub" value="otro" data-m="${esc(topics[0].motivo_id)}"><span>${esc(T.other)}</span></label>
         <textarea class="other-text" id="other" maxlength="500" placeholder="${esc(T.otherPh)}" aria-label="${esc(T.other)}"></textarea></div>

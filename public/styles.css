@@ -105,3 +105,5 @@ h2, p { margin:0 }
 .rbtns { display:flex; flex-direction:column; gap:10px; margin-top:16px }
 
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } .check path { stroke-dashoffset:0 } }
+
+.lead { margin: 0 0 4px; font-size: 15px; opacity: .7; }
