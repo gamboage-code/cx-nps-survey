@@ -52,8 +52,8 @@
       words: (n) => (n === 1 ? '1 palabra' : `${n} palabras`), send: 'Enviar', skip: 'Omitir',
       loading: 'Un momento…',
       // One topic -> pick the main aspect (the customer's bottleneck). Several topics -> a mixed list where more than one can be picked.
-      fqP: (l) => `Sobre <b>${l}</b>, ¿qué es lo que más valoras?`, fqN: (l) => `Sobre <b>${l}</b>, ¿qué es lo principal a mejorar?`,
-      fqPm: () => `¿Qué es lo que más valoras?<small>Elige una o más opciones.</small>`, fqNm: () => `¿Qué deberíamos mejorar?<small>Elige una o más opciones.</small>`,
+      fqP: (l) => `Sobre <b>${l}</b>, ¿qué es lo que más valoras?`, fqN: (l) => `Sobre <b>${l}</b>, ¿a qué te referías?`,
+      fqPm: () => `¿Qué es lo que más valoras?<small>Elige una o más opciones.</small>`, fqNm: () => `¿A qué te referías?<small>Elige una o más opciones.</small>`,
       and: 'y',
       other: 'Otro aspecto:', otherPh: 'Cuéntanos cuál', cont: 'Continuar',
       // A function the system does not have: one open question instead of options.
@@ -73,8 +73,8 @@
       meter: ['Escreva seu comentário', 'Conte um pouco mais', 'Bom: acrescente algum detalhe', 'Excelente: obrigado pelo detalhe'],
       words: (n) => (n === 1 ? '1 palavra' : `${n} palavras`), send: 'Enviar', skip: 'Pular',
       loading: 'Só um instante…',
-      fqP: (l) => `Sobre <b>${l}</b>, o que você mais valoriza?`, fqN: (l) => `Sobre <b>${l}</b>, o que é o principal a melhorar?`,
-      fqPm: () => `O que você mais valoriza?<small>Escolha uma ou mais opções.</small>`, fqNm: () => `O que deveríamos melhorar?<small>Escolha uma ou mais opções.</small>`,
+      fqP: (l) => `Sobre <b>${l}</b>, o que você mais valoriza?`, fqN: (l) => `Sobre <b>${l}</b>, a que você se referia?`,
+      fqPm: () => `O que você mais valoriza?<small>Escolha uma ou mais opções.</small>`, fqNm: () => `A que você se referia?<small>Escolha uma ou mais opções.</small>`,
       and: 'e',
       other: 'Outro aspecto:', otherPh: 'Conte-nos qual', cont: 'Continuar',
       fqF: (b) => `O que você gostaria que o <b>${b}</b> tivesse, e como imagina isso?`, ideaPh: 'Conte-nos sua ideia',
