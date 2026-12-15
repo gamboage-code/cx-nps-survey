@@ -13,7 +13,7 @@ Se usa por primera vez en la primera semana de enero de 2027 (mide 26Q4), con un
    - **Varios temas:** los **5 submotivos más probables entre todos**, mezclados, con casillas para elegir más de uno.
    - Siempre "Otro aspecto:" al final, con texto obligatorio si se elige.
    - Con baja confianza no se muestra nada y se pasa al cierre.
-4. **Gracias.** Los promotores (9 y 10) reciben **un solo** enlace de reseña elegido al azar: Fudo = G2 o Capterra (50/50); Deli = Google (todavía no existen fichas en G2 ni Capterra).
+4. **Gracias.** Los promotores (9 y 10) reciben **un solo** enlace de reseña: Fudo = G2; Deli = Google (todavía no existe ficha de Deli en G2). Si se cargan varios sitios en `reviews`, se elige uno al azar.
 
 Mientras la persona escribe y hace una pausa de 1,2 s, la página manda el comentario a clasificar **sin guardarlo** (`preview`, máximo 3 veces por visita y con 3 palabras o más). El servidor guarda ese resultado 3 minutos, así que al apretar "Enviar" la repregunta aparece en ~0,4 s en vez de ~1,1 s. Si no hay resultado listo, simplemente tarda lo de siempre.
 
@@ -42,6 +42,11 @@ Aplican a cualquier puntaje. Un comentario puede disparar las dos. Cada marca ag
 ### Pestañas de la hoja
 - **Eventos:** registro, una fila por paso de cada respuesta (`score`, `comment`, `followup`, `review_shown`, `review_click`). **Solo se agrega al final**: no insertar ni borrar filas en el medio de una campaña. Columnas en `lib/storage.js` (`COLUMNS`).
 - **Respuestas:** una fila por respuesta, armada con fórmulas desde Eventos (separador `;`, configuración regional es_ES). Para el puntaje y el segmento vale el último. Varios submotivos elegidos van separados por `|`.
+  - Columnas de análisis (AB a AL), para leer la ola como las anteriores en el tablero NPS · Fudo/Deli: temas positivos, negativos e inferidos (ids); sobre qué fue la repregunta; **Ola** (por la fecha, p. ej. 26Q4); **Tipo de respuesta** (Completa = comentario con al menos un tema detectado; Parcial = solo nota o comentario sin tema); **Única por cuenta** (una respuesta por cuenta y ola: la primera completa, o la primera si no hay completas; supone filas en orden de llegada); Valora / Le molesta o le falta / Todos los temas, como "Producto · Motivo del tablero"; Sugerencia (la idea de quien pidió una función).
+  - Hay una sola nota sobre Fudo en general: para Fudo Pagos, Tu Delivery y Delivery Apps hay menciones y NPS de quienes los mencionan, no un NPS de producto comparable con 26Q3.
+- **Temas:** una fila por respuesta y tema (positivos y negativos; si una respuesta vieja no los tiene, los inferidos como "Sin polaridad"), con producto, motivo del tablero y si se repreguntó por ese tema. De acá salen el % de menciones y el NPS de quienes mencionan cada motivo, sin perder ningún tema.
+- **Motivos:** tabla tema → producto y motivo del tablero, generada con `node scripts/motivos-tablero.js`. Si cambia la taxonomía, regenerarla y actualizar la fórmula de A1.
+- **Columnas nuevas en Eventos:** si el código suma una columna a `COLUMNS`, agregarla primero en Eventos (fila 1, al final). Con menos columnas que la fila, el Apps Script falla al escribir.
 - **Acciones:** cola de revisión de Soporte y Comercial (ver arriba). Las columnas L a N son manuales; la L tiene un menú Crear/Descartar. Las cuentas repetidas por equipo se resaltan.
 - **Cuentas:** la base de la muestra. Se lee **por nombre de columna** (en cualquier orden): `account_id`, `pais` (`AR` o `Argentina`), `plan`, `modulos` (texto), `usa_fp`, `usa_td`, `usa_apps` (TRUE / FALSE; vacío = desconocido). Se guarda 10 minutos en memoria.
 
@@ -100,6 +105,10 @@ En local funciona siempre. En Vercel exige la variable `PREVIEW_KEY` y la misma 
 | Variable | Para qué |
 |---|---|
 | `ANTHROPIC_API_KEY` | Clasificar el comentario con Claude. |
+| `STORAGE_KV_REST_API_URL`, `STORAGE_KV_REST_API_TOKEN` | Upstash (la misma base que fudo-cx360-backend, conectada desde Vercel → Storage). Con estas variables, cada fila va primero a una cola y `api/flush` la pasa a la planilla por lotes cada minuto; la pestaña Cuentas también se copia ahí cada 10 minutos. Sin ellas, se escribe directo en la planilla como antes. |
+| `CRON_SECRET` | Opcional. Si está, solo el cron de Vercel puede correr `api/flush`. |
+| `USERPILOT_API_KEY` | Avisar a Userpilot que la cuenta ya respondió (propiedades de compañía `nps_respondida_ola` y `nps_respondida_fecha`). Sin clave no se avisa. |
+| `USERPILOT_ENDPOINT` | Opcional. Por defecto `https://analytex.userpilot.io`. |
 | `APPS_SCRIPT_URL` | URL `/exec` de la aplicación web de Apps Script (acceso "Cualquier persona"). Es la vía en uso. |
 | `APPS_SCRIPT_SECRET` | Clave secreta del script (la misma que está dentro de su código). |
 | `GOOGLE_SERVICE_ACCOUNT_JSON`, `SHEET_ID` | Alternativa sin Apps Script (cuenta de servicio de Google). Hoy no se usa. |
@@ -130,12 +139,15 @@ La carpeta tiene que estar vinculada al proyecto (`npx.cmd vercel link`, proyect
 
 ## Modal en Userpilot
 
+Cuando alguien llega al paso del comentario (lo escriba o lo omita), el servidor marca su compañía en Userpilot con `nps_respondida_ola` = la ola de la respuesta (p. ej. `26Q4`). En la audiencia del flujo, excluir las compañías donde `nps_respondida_ola` sea la ola en curso: así no se le vuelve a mostrar a nadie de esa cuenta. La ola siguiente no hay que tocar nada más que ese valor.
+
+
 El flow se arma con el builder (hace falta la extensión de Chrome). En la sección HTML, pestaña **HTML**:
 
 ```html
 <div class="modal-body nps-wrap">
   <iframe id="nps-frame" title="NPS"
-    src="https://nps-fudo.vercel.app/?brand=fudo&account_id={__company__id}&email={email}&rol={role}"
+    src="https://nps-fudo.vercel.app/?account_id={__company__id}&email={email}&rol={role}"
     width="100%" height="320" frameborder="0"></iframe>
 </div>
 ```
@@ -146,7 +158,7 @@ Pestaña **JS** (con las etiquetas `<script>`, y sin `&&`: el editor lo escapa),
 <script>window.addEventListener('message', function (e) { var f = document.getElementById('nps-frame'); if (!f) return; if (e.source !== f.contentWindow) return; if (!e.data || e.data.type !== 'nps-height') return; f.style.height = e.data.height + 'px'; });</script>
 ```
 
-Para **Deli** va otro flow con `brand=deli` en el `src` (todavía no existe; se arma duplicando el de Fudo después de la prueba del equipo).
+Un solo flow sirve para **Fudo y Deli**: sin `brand` en el `src` (o con `brand=auto`), la encuesta mira en qué página está metida. Si es `app.deli.com.br` sale Deli en portugués; si no, Fudo en español. Con `brand=fudo` o `brand=deli` en el `src` se fuerza una marca.
 
 - La audiencia se arma con la regla de ID de usuario / cuenta de la muestra. Un flow en borrador no se muestra.
 - Para probar sin esperar el disparo se usa el enlace permanente `https://app-v2.fu.do/app/?userpilot=<base64 de "experience:<token>">`. Si no aparece, puede ser el límite de frecuencia (*throttling*) de Userpilot.
@@ -164,4 +176,23 @@ Para **Deli** va otro flow con `brand=deli` en el `src` (todavía no existe; se 
 - **Limpiar las filas de prueba** de Eventos, Acciones y Cuentas (respuestas con `timing-*`, `len-*`, `post-*`, `warm-check-*`, `limit*-test-*`, `accion-test-*` y las de las pruebas del equipo).
 - **Flow de Deli** y prueba completa en portugués; despublicar o cambiar la frecuencia del flow de pruebas (hoy "cada vez", solo para pruebas).
 - **Apps Script** desplegado por una cuenta estable.
-- Deli: fichas en G2 y Capterra (hoy no existen; cuando existan, cambiar `reviews` de `deli` en `lib/config.js`). Fudo usa una URL de Capterra única (`lang=es`); si se quiere una por país, se agrega ahí.
+- Deli: ficha en G2 (hoy no existe; cuando exista, cambiar `reviews` de `deli` en `lib/config.js`).
+
+## Volumen: cola en Upstash
+
+La planilla acepta una escritura por vez (el Apps Script toma un turno), así que miles de clientes respondiendo juntos perderían filas.
+Por eso, con Upstash conectado:
+
+- Cada fila (Eventos y Acciones) se agrega a una lista en Upstash: `nps:<entorno>:q:<pestaña>`. Tarda milisegundos y no depende de la planilla.
+- `api/flush` corre cada minuto (cron en `vercel.json`, solo en producción): saca hasta 200 filas por vez y las agrega a la planilla
+  en una sola escritura, en el mismo orden en que llegaron. Una fila sale de la cola recién cuando la planilla la aceptó; si falla, se
+  reintenta al minuto siguiente.
+- La misma tarea copia la pestaña Cuentas a Upstash cada 10 minutos (`nps:<entorno>:accounts`). Cada encuesta busca su cuenta ahí, sin
+  leer la planilla.
+- Todas las claves empiezan con `nps:`, así que no chocan con las de CX360. Producción, preview y desarrollo usan claves separadas.
+- Las filas llegan a la planilla con hasta un minuto de demora.
+- En una preview no hay planilla: `/api/flush` muestra cuántas filas hay en cola, y `/api/flush?drop=1` las borra.
+
+Prueba (15-dic-2026): 2.000 respuestas simuladas en paralelo quedaron en cola en menos de 0,1 s y pasaron a una planilla simulada (300 ms
+por escritura) en 12 escrituras, en orden y sin pérdidas, también cuando una escritura falla. En la preview, con Upstash real, 120
+respuestas simultáneas quedaron todas en la cola.

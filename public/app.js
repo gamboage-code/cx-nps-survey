@@ -3,9 +3,18 @@
   const q = new URLSearchParams(location.search);
   // Values that Userpilot fills in. An unresolved placeholder such as "{email}" arrives literally: treat it as empty.
   const param = (k, max) => { const v = (q.get(k) || '').trim().slice(0, max); return v.startsWith('{') ? '' : v; };
+  // Brand: ?brand=fudo or ?brand=deli wins. Otherwise (missing or "auto") it comes from the page the survey is embedded in:
+  // Deli runs on app.deli.com.br, Fudo on app-v2.fu.do. ancestorOrigins lists every page above this frame (Chrome, Safari);
+  // the referrer is the fallback (Firefox). Anything unknown is Fudo.
+  const brandFromHost = () => {
+    const hosts = [...(location.ancestorOrigins || [])];
+    try { if (document.referrer) hosts.push(new URL(document.referrer).origin); } catch { /* no usable referrer */ }
+    return hosts.some((h) => /(^|\.|\/\/)deli\.com\.br(:\d+)?$/i.test(h)) ? 'deli' : 'fudo';
+  };
+  const asked = (q.get('brand') || '').trim().toLowerCase();
   const state = {
     rid: (crypto.randomUUID && crypto.randomUUID()) || 'r-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10),
-    brand: q.get('brand') === 'deli' ? 'deli' : 'fudo',
+    brand: asked === 'deli' || asked === 'fudo' ? asked : brandFromHost(),
     account_id: param('account_id', 64), email: param('email', 120), rol: param('rol', 40), country: param('country', 2),
     score: null, scoreSent: null, comment: '', draft: '', cfg: null, preview: '', previews: 0,
   };
@@ -43,10 +52,12 @@
       words: (n) => (n === 1 ? '1 palabra' : `${n} palabras`), send: 'Enviar', skip: 'Omitir',
       loading: 'Un momento…',
       // One topic -> pick the main aspect (the customer's bottleneck). Several topics -> a mixed list where more than one can be picked.
-      fqP: (l) => `Mencionaste <b>${l}</b>. ¿Qué es lo que más valoras?`, fqN: (l) => `Mencionaste <b>${l}</b>. ¿Cuál es el principal aspecto que podemos mejorar?`,
-      fqPm: (l) => `Mencionaste <b>${l}</b>. ¿Qué es lo que más valoras? Puedes elegir más de una opción.`, fqNm: (l) => `Mencionaste <b>${l}</b>. ¿Qué aspectos podemos mejorar? Puedes elegir más de una opción.`,
+      fqP: (l) => `Sobre <b>${l}</b>, ¿qué es lo que más valoras?`, fqN: (l) => `Sobre <b>${l}</b>, ¿qué es lo principal a mejorar?`,
+      fqPm: () => `¿Qué es lo que más valoras?<small>Elige una o más opciones.</small>`, fqNm: () => `¿Qué deberíamos mejorar?<small>Elige una o más opciones.</small>`,
       and: 'y',
       other: 'Otro aspecto:', otherPh: 'Cuéntanos cuál', cont: 'Continuar',
+      // A function the system does not have: one open question instead of options.
+      fqLead: 'Para entenderte mejor:', fqF: (b) => `¿Qué te gustaría que <b>${b}</b> tenga, y cómo te lo imaginas?`, ideaPh: 'Cuéntanos tu idea',
       tyP: '¡Gracias por recomendarnos!', tyPtxt: (b) => `Saber que ${b} te está funcionando bien es lo que más nos motiva a seguir mejorando. ¿Nos ayudas con una reseña? Te toma un minuto y ayuda a que más restaurantes nos conozcan.`,
       review: (l) => `Dejar reseña en ${l}`,
       tyN: '¡Gracias por tu respuesta!', tyNtxt: (b) => `Tu feedback nos ayuda a seguir mejorando ${b}.`,
@@ -62,10 +73,11 @@
       meter: ['Escreva seu comentário', 'Conte um pouco mais', 'Bom: acrescente algum detalhe', 'Excelente: obrigado pelo detalhe'],
       words: (n) => (n === 1 ? '1 palavra' : `${n} palavras`), send: 'Enviar', skip: 'Pular',
       loading: 'Só um instante…',
-      fqP: (l) => `Você mencionou <b>${l}</b>. O que você mais valoriza?`, fqN: (l) => `Você mencionou <b>${l}</b>. Qual é o principal aspecto que podemos melhorar?`,
-      fqPm: (l) => `Você mencionou <b>${l}</b>. O que você mais valoriza? Você pode escolher mais de uma opção.`, fqNm: (l) => `Você mencionou <b>${l}</b>. Quais aspectos podemos melhorar? Você pode escolher mais de uma opção.`,
+      fqP: (l) => `Sobre <b>${l}</b>, o que você mais valoriza?`, fqN: (l) => `Sobre <b>${l}</b>, o que é o principal a melhorar?`,
+      fqPm: () => `O que você mais valoriza?<small>Escolha uma ou mais opções.</small>`, fqNm: () => `O que deveríamos melhorar?<small>Escolha uma ou mais opções.</small>`,
       and: 'e',
       other: 'Outro aspecto:', otherPh: 'Conte-nos qual', cont: 'Continuar',
+      fqLead: 'Para entender melhor:', fqF: (b) => `O que você gostaria que o <b>${b}</b> tivesse, e como imagina isso?`, ideaPh: 'Conte-nos sua ideia',
       tyP: 'Muito obrigado 🙏', tyPtxt: (b) => `Saber que o ${b} está funcionando bem para você é o que mais nos motiva a continuar melhorando. Pode nos ajudar com uma avaliação? Leva só um minuto e ajuda mais restaurantes a nos conhecerem.`,
       review: (l) => `Deixar avaliação no ${l}`,
       tyN: 'Muito obrigado 🙏', tyNtxt: (b) => `Suas respostas nos ajudam a continuar melhorando o ${b} para seu negócio e sua equipe.`,
@@ -116,8 +128,8 @@
       if (picked) return;
       picked = true;
       state.score = Number(r.value);
-      if (state.score !== state.scoreSent) { state.scoreSent = state.score; post('event', { step: 'score' }).catch(() => {}); } // a changed score is logged again; the sheet keeps the latest
-      setTimeout(renderComment, 250);
+      if (state.score !== state.scoreSent) { state.scoreSent = state.score; state.lastFollowup = null; post('event', { step: 'score' }).catch(() => {}); } // a changed score is logged again; the sheet keeps the latest
+      setTimeout(renderComment, 350);
     }));
   }
 
@@ -172,6 +184,8 @@
   // ---- between steps 2 and 3: infer the topic ----
   async function submitComment(comment) {
     state.comment = comment;
+    // Back from the follow-up and sent again unchanged: same follow-up, nothing recorded twice.
+    if (comment && state.lastFollowup && state.lastFollowup.comment === comment) return renderFollowup(state.lastFollowup.f);
     if (!comment) { post('classify', { comment: '' }).catch(() => {}); return renderThanks(); }
     show(header(2) + `<div class="loading"><span class="spin" aria-hidden="true"></span><span>${esc(T.loading)}</span></div>`);
     let followup = null;
@@ -183,6 +197,7 @@
       if (res.ok) followup = (await res.json()).followup;
     } catch { /* the customer simply does not see the extra step */ }
     if (!followup) return renderThanks();
+    state.lastFollowup = { comment, f: followup };
     renderFollowup(followup);
   }
 
@@ -193,7 +208,9 @@
     return a;
   };
   // ---- step 3 (only when it applies): ONE follow-up, always about sub-aspects of the inferred topic(s) ----
-  function renderFollowup(f) { renderSubs(f.tone, f.topics.map((t) => ({ motivo_id: t.motivo_id, label: t.motivo_label, options: t.options })), f.topics.map((t) => t.motivo_id).join('|')); }
+  function renderFollowup(f) {
+    if (f.kind === 'feature') return renderIdea(f.topics[0]);
+    renderSubs(f.tone, f.topics.map((t) => ({ motivo_id: t.motivo_id, label: t.motivo_label, options: t.options })), f.topics.map((t) => t.motivo_id).join('|')); }
 
   // One topic: the customer picks the MAIN aspect (one answer). Options of several topics: one mixed list where more than one can be ticked.
   // `allIds` is every topic the customer is being asked about.
@@ -206,11 +223,12 @@
     tell({ kind: 'screen', text: `Paso 3 · Repregunta: ${multi ? 'varios motivos, elección múltiple' : 'un motivo, elección única'} (${labels.join(', ')})` });
     // The server already limited the list (all options of one topic, or the 5 most likely across several). Shown in random order; "Otro aspecto" always last.
     const opts = shuffle(topics.flatMap((t) => t.options.map((o) => ({ ...o, motivo_id: t.motivo_id }))));
-    show(header(3) + `<h2 class="line">${title}</h2>
+    show(header(3) + `<p class="lead">${T.fqLead}</p><h2 class="line">${title}</h2>
       <div class="opts"${multi ? '' : ' role="radiogroup"'}>${opts.map((o) => `<label class="opt"><input type="${type}" name="sub" value="${esc(o.id)}" data-m="${esc(o.motivo_id)}"><span>${bold(o.label)}</span></label>`).join('')}
         <label class="opt"><input type="${type}" name="sub" value="otro" data-m="${esc(topics[0].motivo_id)}"><span>${esc(T.other)}</span></label>
         <textarea class="other-text" id="other" maxlength="500" placeholder="${esc(T.otherPh)}" aria-label="${esc(T.other)}"></textarea></div>
-      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button></div>`);
+      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button><button class="link" id="back">← ${esc(T.back)}</button></div>`);
+    document.getElementById('back').addEventListener('click', () => renderComment()); // the comment is kept; changing it classifies it again
     const go = document.getElementById('go'), other = document.getElementById('other');
     const chosen = () => [...app.querySelectorAll('input[name=sub]:checked')];
     // "Otro aspecto" is also the way out when none of the options fit: it needs the customer to say what it is about.
@@ -228,6 +246,22 @@
     });
   }
 
+  // A function the customer misses: what they need and how they imagine it (like the old "sugerencias" field).
+  function renderIdea(topic) {
+    tell({ kind: 'screen', text: `Paso 3 · Repregunta abierta: función que falta (${topic.motivo_label})` });
+    show(header(3) + `<h2 class="line">${T.fqF(esc(state.cfg.name))}</h2>
+      <div class="opts"><textarea class="other-text idea" id="other" maxlength="500" placeholder="${esc(T.ideaPh)}" aria-label="${esc(T.ideaPh)}"></textarea></div>
+      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button><button class="link" id="back">← ${esc(T.back)}</button></div>`);
+    document.getElementById('back').addEventListener('click', () => renderComment());
+    const go = document.getElementById('go'), box = document.getElementById('other');
+    box.focus();
+    box.addEventListener('input', () => { go.disabled = !box.value.trim(); });
+    go.addEventListener('click', () => {
+      post('event', { step: 'followup', motivo_id: topic.motivo_id, confirmed: true, selections: [{ motivo_id: topic.motivo_id, submotivo_id: 'idea' }], other_text: box.value }).catch(() => {});
+      renderThanks();
+    });
+  }
+
   // ---- closing ----
   const STAR = '<svg viewBox="-22 -22 44 44"><path d="M0 -20 L5.9 -8.1 L19 -6.2 L9.5 3.1 L11.8 16.2 L0 10 L-11.8 16.2 L-9.5 3.1 L-19 -6.2 L-5.9 -8.1 Z"/></svg>';
   function renderThanks() {
@@ -235,7 +269,7 @@
     const promoter = state.score >= 9;
     const title = promoter ? T.tyP : state.score >= 7 ? T.tyN : T.tyD;
     const text = promoter ? (reviews.length ? T.tyPtxt(b) : T.tyNtxt(b)) : state.score >= 7 ? T.tyNtxt(b) : T.tyDtxt;
-    // A promoter is sent to ONE review site, chosen at random (half and half between G2 and Capterra); never both, never a choice.
+    // A promoter is sent to ONE review site, chosen at random when the brand lists several (today Fudo = G2, Deli = Google); never both, never a choice.
     const forced = SANDBOX && reviews.find((r) => r.id === q.get('review')); // preview can pin the site to check each link
     const review = promoter && reviews.length ? forced || reviews[Math.floor(Math.random() * reviews.length)] : null;
     tell({ kind: 'screen', text: 'Gracias · ' + (review ? 'pedido de reseña en ' + review.label : promoter ? 'promotor sin sitio de reseña' : 'sin pedido de reseña') });
