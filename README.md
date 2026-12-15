@@ -105,6 +105,8 @@ En local funciona siempre. En Vercel exige la variable `PREVIEW_KEY` y la misma 
 | Variable | Para qué |
 |---|---|
 | `ANTHROPIC_API_KEY` | Clasificar el comentario con Claude. |
+| `STORAGE_KV_REST_API_URL`, `STORAGE_KV_REST_API_TOKEN` | Upstash (la misma base que fudo-cx360-backend, conectada desde Vercel → Storage). Con estas variables, cada fila va primero a una cola y `api/flush` la pasa a la planilla por lotes cada minuto; la pestaña Cuentas también se copia ahí cada 10 minutos. Sin ellas, se escribe directo en la planilla como antes. |
+| `CRON_SECRET` | Opcional. Si está, solo el cron de Vercel puede correr `api/flush`. |
 | `USERPILOT_API_KEY` | Avisar a Userpilot que la cuenta ya respondió (propiedades de compañía `nps_respondida_ola` y `nps_respondida_fecha`). Sin clave no se avisa. |
 | `USERPILOT_ENDPOINT` | Opcional. Por defecto `https://analytex.userpilot.io`. |
 | `APPS_SCRIPT_URL` | URL `/exec` de la aplicación web de Apps Script (acceso "Cualquier persona"). Es la vía en uso. |
@@ -175,3 +177,22 @@ Un solo flow sirve para **Fudo y Deli**: sin `brand` en el `src` (o con `brand=a
 - **Flow de Deli** y prueba completa en portugués; despublicar o cambiar la frecuencia del flow de pruebas (hoy "cada vez", solo para pruebas).
 - **Apps Script** desplegado por una cuenta estable.
 - Deli: ficha en G2 (hoy no existe; cuando exista, cambiar `reviews` de `deli` en `lib/config.js`).
+
+## Volumen: cola en Upstash
+
+La planilla acepta una escritura por vez (el Apps Script toma un turno), así que miles de clientes respondiendo juntos perderían filas.
+Por eso, con Upstash conectado:
+
+- Cada fila (Eventos y Acciones) se agrega a una lista en Upstash: `nps:<entorno>:q:<pestaña>`. Tarda milisegundos y no depende de la planilla.
+- `api/flush` corre cada minuto (cron en `vercel.json`, solo en producción): saca hasta 200 filas por vez y las agrega a la planilla
+  en una sola escritura, en el mismo orden en que llegaron. Una fila sale de la cola recién cuando la planilla la aceptó; si falla, se
+  reintenta al minuto siguiente.
+- La misma tarea copia la pestaña Cuentas a Upstash cada 10 minutos (`nps:<entorno>:accounts`). Cada encuesta busca su cuenta ahí, sin
+  leer la planilla.
+- Todas las claves empiezan con `nps:`, así que no chocan con las de CX360. Producción, preview y desarrollo usan claves separadas.
+- Las filas llegan a la planilla con hasta un minuto de demora.
+- En una preview no hay planilla: `/api/flush` muestra cuántas filas hay en cola, y `/api/flush?drop=1` las borra.
+
+Prueba (15-dic-2026): 2.000 respuestas simuladas en paralelo quedaron en cola en menos de 0,1 s y pasaron a una planilla simulada (300 ms
+por escritura) en 12 escrituras, en orden y sin pérdidas, también cuando una escritura falla. En la preview, con Upstash real, 120
+respuestas simultáneas quedaron todas en la cola.
