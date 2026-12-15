@@ -105,6 +105,8 @@ En local funciona siempre. En Vercel exige la variable `PREVIEW_KEY` y la misma 
 | Variable | Para qué |
 |---|---|
 | `ANTHROPIC_API_KEY` | Clasificar el comentario con Claude. |
+| `USERPILOT_API_KEY` | Avisar a Userpilot que la cuenta ya respondió (propiedades de compañía `nps_respondida_ola` y `nps_respondida_fecha`). Sin clave no se avisa. |
+| `USERPILOT_ENDPOINT` | Opcional. Por defecto `https://analytex.userpilot.io`. |
 | `APPS_SCRIPT_URL` | URL `/exec` de la aplicación web de Apps Script (acceso "Cualquier persona"). Es la vía en uso. |
 | `APPS_SCRIPT_SECRET` | Clave secreta del script (la misma que está dentro de su código). |
 | `GOOGLE_SERVICE_ACCOUNT_JSON`, `SHEET_ID` | Alternativa sin Apps Script (cuenta de servicio de Google). Hoy no se usa. |
@@ -134,6 +136,9 @@ La carpeta tiene que estar vinculada al proyecto (`npx.cmd vercel link`, proyect
 - **Textos de la encuesta:** `TEXT` al principio de `public/app.js` (español y portugués).
 
 ## Modal en Userpilot
+
+Cuando alguien llega al paso del comentario (lo escriba o lo omita), el servidor marca su compañía en Userpilot con `nps_respondida_ola` = la ola de la respuesta (p. ej. `26Q4`). En la audiencia del flujo, excluir las compañías donde `nps_respondida_ola` sea la ola en curso: así no se le vuelve a mostrar a nadie de esa cuenta. La ola siguiente no hay que tocar nada más que ese valor.
+
 
 El flow se arma con el builder (hace falta la extensión de Chrome). En la sección HTML, pestaña **HTML**:
 
