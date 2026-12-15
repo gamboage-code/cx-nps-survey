@@ -128,7 +128,7 @@
       if (picked) return;
       picked = true;
       state.score = Number(r.value);
-      if (state.score !== state.scoreSent) { state.scoreSent = state.score; post('event', { step: 'score' }).catch(() => {}); } // a changed score is logged again; the sheet keeps the latest
+      if (state.score !== state.scoreSent) { state.scoreSent = state.score; state.lastFollowup = null; post('event', { step: 'score' }).catch(() => {}); } // a changed score is logged again; the sheet keeps the latest
       setTimeout(renderComment, 350);
     }));
   }
@@ -184,6 +184,8 @@
   // ---- between steps 2 and 3: infer the topic ----
   async function submitComment(comment) {
     state.comment = comment;
+    // Back from the follow-up and sent again unchanged: same follow-up, nothing recorded twice.
+    if (comment && state.lastFollowup && state.lastFollowup.comment === comment) return renderFollowup(state.lastFollowup.f);
     if (!comment) { post('classify', { comment: '' }).catch(() => {}); return renderThanks(); }
     show(header(2) + `<div class="loading"><span class="spin" aria-hidden="true"></span><span>${esc(T.loading)}</span></div>`);
     let followup = null;
@@ -195,6 +197,7 @@
       if (res.ok) followup = (await res.json()).followup;
     } catch { /* the customer simply does not see the extra step */ }
     if (!followup) return renderThanks();
+    state.lastFollowup = { comment, f: followup };
     renderFollowup(followup);
   }
 
@@ -224,7 +227,8 @@
       <div class="opts"${multi ? '' : ' role="radiogroup"'}>${opts.map((o) => `<label class="opt"><input type="${type}" name="sub" value="${esc(o.id)}" data-m="${esc(o.motivo_id)}"><span>${bold(o.label)}</span></label>`).join('')}
         <label class="opt"><input type="${type}" name="sub" value="otro" data-m="${esc(topics[0].motivo_id)}"><span>${esc(T.other)}</span></label>
         <textarea class="other-text" id="other" maxlength="500" placeholder="${esc(T.otherPh)}" aria-label="${esc(T.other)}"></textarea></div>
-      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button></div>`);
+      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button><button class="link" id="back">← ${esc(T.back)}</button></div>`);
+    document.getElementById('back').addEventListener('click', () => renderComment()); // the comment is kept; changing it classifies it again
     const go = document.getElementById('go'), other = document.getElementById('other');
     const chosen = () => [...app.querySelectorAll('input[name=sub]:checked')];
     // "Otro aspecto" is also the way out when none of the options fit: it needs the customer to say what it is about.
@@ -247,7 +251,8 @@
     tell({ kind: 'screen', text: `Paso 3 · Repregunta abierta: función que falta (${topic.motivo_label})` });
     show(header(3) + `<h2 class="line">${T.fqF(esc(state.cfg.name))}</h2>
       <div class="opts"><textarea class="other-text idea" id="other" maxlength="500" placeholder="${esc(T.ideaPh)}" aria-label="${esc(T.ideaPh)}"></textarea></div>
-      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button></div>`);
+      <div class="actions"><button class="btn" id="go" disabled>${esc(T.cont)}</button><button class="link" id="back">← ${esc(T.back)}</button></div>`);
+    document.getElementById('back').addEventListener('click', () => renderComment());
     const go = document.getElementById('go'), box = document.getElementById('other');
     box.focus();
     box.addEventListener('input', () => { go.disabled = !box.value.trim(); });
